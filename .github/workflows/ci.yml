@@ -113,8 +113,10 @@ jobs:
         shell: pwsh
         run: |
           try { ./tools/platform.ps1 up -DryRun -EnvFile .env.example }
-          catch { Write-Host "::error::platform.ps1: $($_.Exception.Message) $($_.InvocationInfo.PositionMessage -replace '?
-', ' | ')"; exit 1 }
+          catch {
+            $lines = ($_ | Out-String -Width 300).Split([Environment]::NewLine) | Where-Object { $_.Trim() }
+            Write-Host ("::error::platform.ps1: " + ($lines -join " | ")); exit 1
+          }
 
       - name: Benchmark (synthetic; shows it runs, numbers not asserted)
         run: |
