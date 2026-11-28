@@ -122,7 +122,12 @@ def stream_run(window, process, env=None, topics=None, log=print) -> dict:
                     delivered[seq] = time.perf_counter()
 
             out.produce(topics[1], json.dumps(result).encode(), on_delivery=on_delivery)
-            out.poll(0)
+            if seq < PACED:
+                # wait for the broker's acknowledgement now: the delivery callback fires only inside
+                # poll/flush, so without this the next event's scoring would be counted as latency
+                out.flush(10)
+            else:
+                out.poll(0)
             done += 1
             if done % 100 == 0:
                 log(f"bench stream {done}/{len(window)}")
