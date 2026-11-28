@@ -129,6 +129,43 @@ curl http://127.0.0.1:8000/api/health       # {"api": "up", "redis": "up", "post
   response can be up to 5 minutes old; the bundle is read-only, so it cannot change underneath. The
   copilot's cached summaries stay in their file cache on drive E (D224).
 
+## One command, CI and measurements (step 3.6, D246)
+
+- **`tools/platform.ps1 up | status | down`:**
+  - `-Profile` is `db`, `cache`, `stream` or `full` (the default).
+  - `-DryRun` prints every command and runs none.
+  - `-EnvFile` defaults to `VAULTIC_ENV_FILE`, else the repository's `.env`.
+  - Logs and process ids go to `E:\dev-cache\platform` (the temp folder on Linux).
+  - Every compose command carries `-p vaultic`.
+  - `down` keeps the data. `down -Wipe` lists the `vaultic-*` volumes of the project and deletes them only
+    after you type `WIPE`.
+  - `make platform-up | platform-status | platform-down` does the same on Linux, with the API only.
+- **Test users:** `up` seeds them only when `VAULTIC_SEED_PASSWORD_ANALYST1` and `_ADMIN1` are in `.env`,
+  so it never prints a password. Otherwise run `python -m vaultic.infra.users seed` once yourself; it
+  prints a generated password once.
+- **Stream view:** the Live page shows the stream scorer's newest decisions
+  (`GET /api/stream/decisions`, analyst, `VAULTIC_STORE=postgres`). With the plain demo backend the panel
+  is hidden.
+- **CI:** besides the unit tests, the `integration` job starts PostgreSQL 16.16, Redis 7.4.11 and Kafka
+  4.4.0 (the compose images, by digest) as service containers. On synthetic data it runs:
+  - the migrations;
+  - login and the route table;
+  - both audit stores and the migration;
+  - Redis down;
+  - a 200-event synthetic replay through Kafka, where each event's view of the stream history must equal
+    the strictly-before view of the full data;
+  - the script's dry run;
+  - the benchmark in synthetic mode.
+  `VAULTIC_REQUIRE_SERVICES=1` makes an unreachable service fail the job instead of skipping its tests.
+- **Measurements:** run `python -m vaultic.infra.bench` (heavy, about 30 minutes) with Docker running and
+  the copilot off. It writes `research/tables/platform/bench.json`, and the README shows the median of
+  three runs. It covers:
+  - end-to-end latency per event, from the producer's send to the scorer's `tx.scored` delivery;
+  - one scorer's throughput;
+  - the main routes' latency over HTTP, with and without Redis;
+  - login latency.
+  These are measurements on one laptop, not capacity claims.
+
 ## Stream: Kafka replay and scoring (step 3.5, D245)
 
 ```bash
@@ -169,11 +206,23 @@ python -m vaultic.infra.stream_parity --n 10000             # the parity proof (
   D183/D189). The uid grouping must be identical, and `tx.scored` must hold one message per message sent.
   - The result is in `research/tables/platform/stream_parity.json`: counts, largest differences and
     timings, no row data.
-  - **Uid codes:** a new customer gets a new uid code, never an offline one. So codes can differ from the
-    offline codes while the grouping is the same, and parity checks the grouping.
-- **Speed (measured, one laptop CPU):** about 0.6 to 0.8 s per transaction in the scorer (features and
-  scoring, no explanation). That is about 1.5 transactions per second for one scorer, so the demo replays
-  a window, not the whole test period.
+  - **Uid codes:** a new customer gets the code the offline numbering gives: the number of distinct
+    customers seen so far. That uses nothing from after t, so the codes equal the offline ones, and parity
+    checks both the codes and the grouping.
+  - **Window graphs:** a day whose 30-day window includes replayed events gets its window graph built
+    by the stream from the visible edges, in the offline edge order (entity type, then row). The node
+    numbering and the Louvain communities (seed 0) are therefore the offline ones. The first parity run
+    differed here from day 152 on, before this was fixed (D245 note).
+- **Parity result (2026-11-28, second run, D245 note):** passed on the first 10,000 test-period
+  transactions (days 151-153).
+  - The largest feature difference is 3.0e-8 over 423 columns, with no column failing.
+  - MVAF differs by at most 2.8e-16, and B5 by 0.
+  - The uid grouping and the codes match exactly, including 2,705 new customers.
+  - 10,000 messages were sent and 10,000 landed on `tx.scored`.
+  - The first run failed from day 152 on, before the window-graph fix.
+- **Speed (measured, one laptop CPU, during the parity run):** the scorer took a median of 1.0 s and a p95
+  of 1.4 s per transaction (features and scoring, no explanation). That is about 1 transaction per second
+  for one scorer, so the demo replays a window, not the whole test period.
 
 ## Records in PostgreSQL (step 3.3, D240; fixes 3.3a, D241)
 
