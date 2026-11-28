@@ -48,3 +48,12 @@ def _temporary_audit_db(tmp_path_factory):
         os.environ.pop("VAULTIC_AUDIT_DB", None)
     else:
         os.environ["VAULTIC_AUDIT_DB"] = old
+
+
+def service_unavailable(message: str):
+    """An integration test's service is not reachable: skip locally; FAIL where the services are required
+    (VAULTIC_REQUIRE_SERVICES=1, the CI integration job, D246), so that job cannot pass by skipping.
+    """
+    if os.environ.get("VAULTIC_REQUIRE_SERVICES") == "1":
+        pytest.fail(f"{message} (VAULTIC_REQUIRE_SERVICES=1)")
+    pytest.skip(message)

@@ -1,6 +1,6 @@
 # Sprint 3 (platform): status and handoff
 
-Updated 2026-11-27, after step 3.3a (the fixes from the review of PR #20) was committed and pushed. The plan is in
+Updated 2026-11-28, after steps 3.4, 3.5 and 3.6 were pushed (lean workflow, D243). The plan is in
 `docs/plans/sprint3_platform_plan.md` and the user guide is in `docs/PLATFORM.md`.
 
 The work is on branch `sprint3-platform`, in the worktree `.worktrees/sprint3-platform`. The branch's upstream
@@ -19,8 +19,9 @@ is `origin/sprint3-platform`, never `phase0-1`.
 | PR | Step | Merge commit |
 |---|---|---|
 | #19 | 3.2a: fixes from the post-merge review of PR #18, plus D239 | `0e7a5e0` |
+| #20 | 3.3 and 3.3a: records in PostgreSQL (D240), fixes from its review before the merge (D241) | `092a5b7` |
 
-## Open on sprint3-platform: PR #20, steps 3.3 and 3.3a (pushed, not merged)
+## PR #20: steps 3.3 and 3.3a (merged as `092a5b7`)
 
 Step 3.3 puts the audit log, analyst labels and copilot records in PostgreSQL behind `VAULTIC_STORE`, with
 a verified migration from the SQLite log (D240, which answers Q10 and Q13). The branch was fast-forwarded
@@ -113,8 +114,13 @@ Aziz confirmed D240's answers to Q10 and Q13 as written. The review found A1-A4 
 | D239 | Drives: no work on C; C and E each keep at least 10 GB free, checked before heavy jobs (`tools/disk_space.py`; the test suite stops by itself); all temp files and caches under `E:\dev-cache` |
 | D240 | 3.3 design: PostgreSQL records behind `VAULTIC_STORE`; Q10 (decisions = stream decisions + labels; case = alert under review); Q13 (`copilot_audit` append-only and covered by its entry's hash); verified migration. Confirmed by Aziz as written |
 | D241 | 3.3a: fixes from the review of PR #20 (A1-A4, B1, B2); B3-B5 documented |
+| D242 | 3.3b: wording-note label; bounded retry of the SQLite anchor write on Windows PermissionError |
+| D243 | Lean workflow (amends D32): related tests + freeze check locally, the full suite in CI; one review session only, before the 3.5 merge; compare link + short PR text; short reports |
+| D244 | 3.4 design: Redis response cache and refresh-token copies (PostgreSQL stays the truth), `VAULTIC_CACHE`, breaker, `/api/health`; answers Q11 (cache and sessions only) |
+| D245 | 3.5 design: Kafka 4.4.0, raw-only replay, stream scorer over a consumed-only history, no-future-information guards, 10,000-row parity; answers Q12. Dated note 2026-11-28: the first parity run failed from day 152 (window-graph node numbering), fixed and passed |
+| D246 | 3.6 design: `tools/platform.ps1` + make targets, CI integration job, benchmark, README section, stream decisions view |
 
-Next free number: **D242**.
+Next free number: **D247**.
 
 ## Review findings for PR #18 and how each was fixed (D238)
 
@@ -137,21 +143,56 @@ Next free number: **D242**.
 ## Open questions for later steps
 
 - **Q10 (3.3):** answered in D240, confirmed by Aziz.
-- **Q11 (3.4):** whether Redis is used for the cache and sessions only.
-- **Q12 (3.5):** the parity size, 10,000 or 2,000 rows; give both timings.
+- **Q11 (3.4):** answered by Aziz: cache and sessions only (D244).
+- **Q12 (3.5):** answered by Aziz: 10,000 (D245).
 - **Q13 (3.3):** answered in D240 (append-only and covered by its entry's hash), confirmed by Aziz.
+
+## Open on sprint3-platform (pushed, not merged, no PR yet): 3.3b, 3.4, 3.5, 3.6
+
+One PR from `sprint3-platform` holds all four (3.3b was never opened as its own PR).
+
+- **3.3b (D242):** the wording-note label, and the bounded retry of the SQLite anchor write on Windows.
+- **3.4 (D244):** Redis as a response cache for the user-independent GET routes, plus copies of the
+  refresh tokens, with PostgreSQL as the source of truth.
+  - With Redis down, every route answers the same and login keeps working.
+  - New `/api/health`, and a "Cache off" note on the dashboard.
+- **3.5 (D245):** Kafka 4.4.0 with a raw-only replay producer and a stream scorer whose history holds only
+  the rows before the replay and the consumed events.
+  - **Parity: passed on 10,000 transactions** (days 151-153): features at most 3.0e-8 apart, MVAF 2.8e-16,
+    B5 0, uid grouping and codes identical, 10,000 messages scored.
+  - The first run failed from day 152 on, because of the window graph's node numbering. That is fixed,
+    and the D245 note records it.
+- **3.6 (D246):**
+  - `tools/platform.ps1 up | status | down`, with `-p vaultic` on every compose command and no password
+    ever printed;
+  - a CI `integration` job with PostgreSQL, Redis and Kafka;
+  - `python -m vaultic.infra.bench` (`research/tables/platform/bench.json`, and a table in the README);
+  - the stream decisions panel on the Live page.
+
+**Checks:**
+- **Locally (D243):** the related tests pass, with no integration test skipped:
+  - stream: 10;
+  - auth, cache, infra and records: 121;
+  - dashboard: 129, and the build passes.
+- **CI** is green at `9b38c3c`, both `test` and `integration`.
+- **Freeze:** code rows unchanged; data rows 10/10, 20/20, 16/18 (D234); the `demo_server.py` blob is still
+  `55163d9a`.
+- **Benchmark:** the first measurement was discarded. Its delivery timing counted the next event's scoring
+  as latency (fixed in `4809b48`), and the benchmark was run again.
+  - **Rerun (median of 3):** end-to-end p50 0.59 s and p95 1.03 s; one scorer 1.46 events/s.
+  - **API with Redis (cache hit) / without:** `alerts` 21 ms / 497 ms, `queues` 7 ms / 135 ms.
+  - **Login:** 114 ms.
 
 ## Exact next steps
 
-1. B3-B5 are documented (D241, PLATFORM.md).
-2. PR #20 updates itself from the pushed branch. **Wait for CI to pass**, then let the reviewer check 3.3a
-   (`610010c..sprint3-platform`) and fill in the findings and answers in the PR text
-   (`E:\old work\fyp 11\pr_sprint3_3_to_phase0-1.md`).
-3. **Aziz merges.** Claude never merges.
-4. **Optional, after the merge:** stop the API server; `python -m vaultic.infra.db migrate` on the real
-   database (applies 0002 to 0005); then, only if Aziz says go, the dry run and the real
-   `python -m vaultic.infra.migrate_audit --from E:\dev-cache\audit\audit.sqlite`; then `VAULTIC_STORE=postgres`
-   in `.env`.
-5. **Next is step 3.4** (Redis cache and sessions). It starts with a plan and the answer to Q11, and its own
-   decision (D242 onwards) is logged alone before any code.
-6. **Before every heavy job:** run `python tools/disk_space.py` and stop if C or E is below 10 GB (D239).
+1. **Aziz:** open the PR from
+   `https://github.com/Aziz-ahmad555/vaultic-fraud-detection/compare/phase0-1...sprint3-platform` with the text
+   in `E:\old work\fyp 11\pr_sprint3_4_to_3_6_to_phase0-1.md`.
+2. **Before the merge (D243):** one independent review in a NEW session of the 3.5 part: the streaming
+   parity and the no-future-information guarantee.
+3. **Aziz merges when CI is green.** Claude never merges.
+4. **Optional:**
+   - migrate the real database (migrations 0002 to 0005);
+   - after Aziz's go, migrate the real audit log (`python -m vaultic.infra.migrate_audit`);
+   - set `VAULTIC_STORE=postgres` in `.env`.
+5. **Before every heavy job:** run `python tools/disk_space.py` (D239).

@@ -15,8 +15,8 @@ Nothing the platform stores feeds a model, a metric or a research table.
 | service | image | host port (`.env` key, default) | memory limit | step |
 |---|---|---|---|---|
 | PostgreSQL | `postgres:16.16-alpine` | `VAULTIC_POSTGRES_PORT`, 5442 | 512 MB | 3.1 |
-| Redis | added in 3.4 | `VAULTIC_REDIS_PORT`, 6390 | 128 MB | 3.4 |
-| Kafka (KRaft) | added in 3.5 | `VAULTIC_KAFKA_PORT`, 9094 | 1 GB | 3.5 |
+| Redis | `redis:7.4.11-alpine` (profile `cache`) | `VAULTIC_REDIS_PORT`, 6390 | 128 MB | 3.4 |
+| Kafka (KRaft) | `apache/kafka:4.4.0` (profile `stream`) | `VAULTIC_KAFKA_PORT`, 9094 | 1 GB | 3.5 |
 
 Every port is bound to 127.0.0.1. The ports, the project name `vaultic` and the `vaultic-*` volumes keep
 this stack apart from other local compose projects, for example one using PostgreSQL 5433 and Redis 6379.
@@ -90,6 +90,141 @@ docker compose down
 Later migrations: `0002_auth.sql` (refresh tokens, 3.2), `0003_session_start.sql` (12-hour session limit,
 3.2a), `0004_records.sql` (audit anchor, labels, copilot records, 3.3), `0005_decisions_guard.sql`
 (decisions stream-only and append-only, the label boundary; 3.3a, D241).
+
+## Cache (step 3.4, D244)
+
+Redis is a cache only. It makes the platform faster; it never decides anything, and the platform works
+the same without it, only slower.
+
+```bash
+docker compose --profile cache up -d        # PostgreSQL + Redis
+VAULTIC_CACHE=redis VAULTIC_AUTH=jwt python -m vaultic.infra.serve --port 8000
+curl http://127.0.0.1:8000/api/health       # {"api": "up", "redis": "up", "postgres": "up"}
+```
+
+- **`VAULTIC_CACHE`** (environment or `.env`): empty = no Redis (as before); `redis` = Redis on
+  127.0.0.1:`VAULTIC_REDIS_PORT` (6390), with `REDIS_PASSWORD` if set. Any other value refuses the start.
+- **Container:** Redis 7.4.11, pinned by digest; 128 MB limit, at most 100 MB of data with `allkeys-lru`
+  eviction; no RDB and no AOF, so nothing is written to disk and there is no volume; no restart policy.
+- **What Redis holds (Q11):**
+  - **Responses** of the user-independent GET routes: day summary, alerts, network, queues, drift,
+    what-if status, model lab, meta and range. The key is the bundle's sha256, the path and the sorted
+    query string, so a what-if setting or a label delay never gets another one's answer. Entries live
+    5 minutes; only 200 JSON responses up to 2 MB are kept.
+  - **Copies of new refresh-token records.** PostgreSQL stays the source of truth: the rotation, the
+    reuse check and the audit all happen there. A rotation or logout deletes the copies.
+  - **No online features.** The roadmap's Redis counters (11.2) are not built; the features come from the
+    research code, the basis of the parity proof.
+- **Headers:** every cached route answers with `X-Vaultic-Cache: hit`, `miss` or `bypass` and a
+  `Server-Timing: app;dur=<ms>` header. Other routes carry neither.
+- **Redis down:** every call has a 50 ms timeout and a circuit breaker (3 failures open it for 10 s, then
+  one trial). Every route still answers with the same body, marked `bypass`; login, refresh and logout
+  keep working through PostgreSQL. `/api/health` says `"redis": "down"` and the dashboard shows a small
+  "Cache off" note.
+- **Why a Redis outage cannot bring back a revoked session:** copies are written only for new tokens,
+  never on a read. If a delete fails (Redis down during a logout), the session cache is marked stale and
+  skipped until all its keys are flushed. A copy that is still "active" can only reach PostgreSQL's
+  conditional rotation, which refuses it.
+- **Limits:** the cache is per Redis instance and is lost when Redis stops, which is harmless. A cached
+  response can be up to 5 minutes old; the bundle is read-only, so it cannot change underneath. The
+  copilot's cached summaries stay in their file cache on drive E (D224).
+
+## One command, CI and measurements (step 3.6, D246)
+
+- **`tools/platform.ps1 up | status | down`:**
+  - `-Profile` is `db`, `cache`, `stream` or `full` (the default).
+  - `-DryRun` prints every command and runs none.
+  - `-EnvFile` defaults to `VAULTIC_ENV_FILE`, else the repository's `.env`.
+  - Logs and process ids go to `E:\dev-cache\platform` (the temp folder on Linux).
+  - Every compose command carries `-p vaultic`.
+  - `down` keeps the data. `down -Wipe` lists the `vaultic-*` volumes of the project and deletes them only
+    after you type `WIPE`.
+  - `make platform-up | platform-status | platform-down` does the same on Linux, with the API only.
+- **Test users:** `up` seeds them only when `VAULTIC_SEED_PASSWORD_ANALYST1` and `_ADMIN1` are in `.env`,
+  so it never prints a password. Otherwise run `python -m vaultic.infra.users seed` once yourself; it
+  prints a generated password once.
+- **Stream view:** the Live page shows the stream scorer's newest decisions
+  (`GET /api/stream/decisions`, analyst, `VAULTIC_STORE=postgres`). With the plain demo backend the panel
+  is hidden.
+- **CI:** besides the unit tests, the `integration` job starts PostgreSQL 16.16, Redis 7.4.11 and Kafka
+  4.4.0 (the compose images, by digest) as service containers. On synthetic data it runs:
+  - the migrations;
+  - login and the route table;
+  - both audit stores and the migration;
+  - Redis down;
+  - a 200-event synthetic replay through Kafka, where each event's view of the stream history must equal
+    the strictly-before view of the full data;
+  - the script's dry run;
+  - the benchmark in synthetic mode.
+  `VAULTIC_REQUIRE_SERVICES=1` makes an unreachable service fail the job instead of skipping its tests.
+- **Measurements:** run `python -m vaultic.infra.bench` (heavy, about 30 minutes) with Docker running and
+  the copilot off. It writes `research/tables/platform/bench.json`, and the README shows the median of
+  three runs. It covers:
+  - end-to-end latency per event, from the producer's send to the scorer's `tx.scored` delivery;
+  - one scorer's throughput;
+  - the main routes' latency over HTTP, with and without Redis;
+  - login latency.
+  These are measurements on one laptop, not capacity claims.
+
+## Stream: Kafka replay and scoring (step 3.5, D245)
+
+```bash
+docker compose --profile stream up -d                       # PostgreSQL + Kafka
+python -m vaultic.infra.scorer                              # waits for tx.raw (loads the system, about 1 min)
+python -m vaultic.infra.replay --start-day 151 --rows 3000 --speed max
+python -m vaultic.infra.stream_parity --n 10000             # the parity proof (heavy, about 2 h)
+```
+
+- **Kafka:** Apache Kafka 4.4.0, one node in KRaft mode, pinned by digest. Heap 512 MB, 1 GB limit,
+  volume `vaultic-kafka`, no restart policy. The host listener is 127.0.0.1:`VAULTIC_KAFKA_PORT`; the
+  internal one is reachable only on the compose network. Topics `tx.raw`, `tx.scored`, `alerts` and
+  `feedback` have 1 partition each, so the order is kept. A replay run recreates them, so `tx.raw` always
+  holds one run.
+- **Replay producer:** sends the test-period rows in `TransactionDT` order (ties by `TransactionID`, the
+  stored order), behind the post-hoc guard (D144).
+  - **Only the raw IEEE-CIS columns leave it:** no `isFraud`, no `day` or `has_identity`, no feature and
+    no score.
+  - Each message carries a run id and a sequence number.
+  - Speed: x1, x100, x1000 or `max`.
+- **Stream scorer:** scores each message with the Test Lab engine (the frozen stage-2 system: MVAF, the
+  E12 decision, B5) and writes `tx.scored`. It sends `alerts` for step-up or higher, and with
+  `VAULTIC_STORE=postgres` writes `decisions` (source `stream`).
+- **No future information, by construction:** the scorer's history (`src/vaultic/infra/stream.py`) holds
+  only the stored rows strictly before the replay's first event plus the events it has consumed.
+  - Consumed events are rebuilt from their messages, with an unknown label. Its customer, entity and graph
+    indexes come from those rows only.
+  - An event's features are computed before the event is added.
+  - **The scorer stops** on a sequence gap, a repeat, or an earlier `TransactionDT`.
+  - `before()` never returns a row at or after the query time and refuses to be asked about a time
+    before what it holds.
+  - **Labels:** a label arrives on `feedback` (`{"TransactionID": ..., "label": 0 or 1}`) and is visible
+    only when its_time + 30 days <= t.
+  - If a consumed row passes that curtain without a label, the scorer stops, because a missing label
+    would read as legitimate. A run without labels is therefore limited to fewer than 30 days.
+- **Parity:** the first 10,000 test-period transactions go through Kafka. Every feature must be within
+  1e-6 of the frozen offline features, and MVAF and B5 within 1e-12 of the stored final-run scores (as
+  D183/D189). The uid grouping must be identical, and `tx.scored` must hold one message per message sent.
+  - The result is in `research/tables/platform/stream_parity.json`: counts, largest differences and
+    timings, no row data.
+  - **Uid codes:** a new customer gets the code the offline numbering gives: the number of distinct
+    customers seen so far. That uses nothing from after t, so the codes equal the offline ones, and parity
+    checks both the codes and the grouping.
+  - **Window graphs:** a day whose 30-day window includes replayed events gets its window graph built
+    by the stream from the visible edges, in the offline edge order (entity type, then row). The node
+    numbering and the Louvain communities (seed 0) are therefore the offline ones. The first parity run
+    differed here from day 152 on, before this was fixed (D245 note).
+- **Parity result (2026-11-28, second run, D245 note):** passed on the first 10,000 test-period
+  transactions (days 151-153).
+  - The largest feature difference is 3.0e-8 over 423 columns, with no column failing.
+  - MVAF differs by at most 2.8e-16, and B5 by 0.
+  - The uid grouping and the codes match exactly, including 2,705 new customers.
+  - 10,000 messages were sent and 10,000 landed on `tx.scored`.
+  - **Label curtain: not exercised** in this run. Days 151-153 are shorter than the 30-day label delay,
+    so no consumed row reached its curtain; the guard is covered by the unit tests (`tests/test_stream.py`).
+  - The first run failed from day 152 on, before the window-graph fix.
+- **Speed (measured, one laptop CPU, during the parity run):** the scorer took a median of 1.0 s and a p95
+  of 1.4 s per transaction (features and scoring, no explanation). That is about 1 transaction per second
+  for one scorer, so the demo replays a window, not the whole test period.
 
 ## Records in PostgreSQL (step 3.3, D240; fixes 3.3a, D241)
 
@@ -167,7 +302,7 @@ python -m vaultic.infra.migrate_audit --from "<path to audit.sqlite>"
   transaction, the entry count, the last hash and the sha256 of the full CSV export are compared with the
   source and the copy is verified; any difference rolls everything back. "Verified before and after"
   means: the SQLite source before the copy, and the PostgreSQL copy inside the migration's transaction,
-  before it commits (D241, B5), so nothing is committed that did not verify.
+  before it commits (D241, wording note), so nothing is committed that did not verify.
 - **The old log is closed (D241, A3).** Before the commit, the marker `<log>.migrated.json` (target
   without password, entry count, last hash, time) is written next to the SQLite log, and the log is
   re-read under SQLite's write lock. If it grew or changed during the copy, the marker is removed and

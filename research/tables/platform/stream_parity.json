@@ -1,0 +1,45 @@
+{
+  "step": "Sprint 3 step 3.5 (D245)",
+  "generated": "2026-11-28T15:10:22+00:00",
+  "passed": true,
+  "n": 10000,
+  "window": {
+    "first_day": 151,
+    "last_day": 153,
+    "pre_replay_rows": 498113
+  },
+  "feature_tolerance": 1e-06,
+  "score_tolerance": 1e-12,
+  "features_compared": 423,
+  "max_feature_diff": 2.9799143486108903e-08,
+  "n_failing_features": 0,
+  "failing_features": {},
+  "max_score_diff": {
+    "MVAF": 2.7755575615628914e-16,
+    "B5": 0.0
+  },
+  "uid_grouping_mismatches": 0,
+  "uid_code_mismatches": 0,
+  "new_customers": 2705,
+  "messages_sent": 10000,
+  "tx_scored": 10000,
+  "decisions": {
+    "allow": 7297,
+    "monitor": 339,
+    "step_up": 2364
+  },
+  "alerts": 2364,
+  "checks": {
+    "before_assertion": true,
+    "order_and_gaps": true,
+    "label_curtain": "not exercised (window days 151-153 < 30-day label delay; guard covered by unit tests)"
+  },
+  "seconds": {
+    "load": 47,
+    "replay_publish": 24.9,
+    "scoring": 10070,
+    "per_tx_p50_ms": 1010.1969999959692,
+    "per_tx_p95_ms": 1415.6436999794096
+  },
+  "note": "measured on one laptop CPU with Docker running; per-transaction time is features + scoring in the scorer process (no explanation), not end-to-end latency"
+}

@@ -36,3 +36,89 @@ jobs:
           export FERNET_KEY=$(python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
           export MAIL_DEV_MODE=1
           python -m pytest tests -q
+
+  # Sprint 3 step 3.6 (D246): the platform's integration tests against real PostgreSQL, Redis and Kafka
+  # (the compose images, pinned by digest), on synthetic data. VAULTIC_REQUIRE_SERVICES=1 turns an
+  # unreachable service into a FAILURE, so this job cannot pass by skipping.
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+        env:
+          POSTGRES_DB: vaultic
+          POSTGRES_USER: vaultic
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports: ["5442:5432"]
+        options: >-
+          --health-cmd "pg_isready -U vaultic -d vaultic" --health-interval 5s --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: redis:7.4.11-alpine@sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf
+        ports: ["6390:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+      kafka:
+        image: apache/kafka:4.4.0@sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f
+        ports: ["9094:9094"]
+        env:
+          CLUSTER_ID: vaultic-kraft-cluster-01
+          KAFKA_NODE_ID: 1
+          KAFKA_PROCESS_ROLES: broker,controller
+          KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+          KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+          KAFKA_LISTENERS: INTERNAL://:29092,EXTERNAL://:9094,CONTROLLER://localhost:9093
+          KAFKA_ADVERTISED_LISTENERS: INTERNAL://localhost:29092,EXTERNAL://127.0.0.1:9094
+          KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+          KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+          KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+          KAFKA_NUM_PARTITIONS: 1
+          KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+          KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+          KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+          KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+          KAFKA_HEAP_OPTS: -Xmx512m -Xms512m
+        options: >-
+          --health-cmd "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:29092"
+          --health-interval 10s --health-timeout 10s --health-retries 20 --health-start-period 20s
+    env:
+      POSTGRES_PASSWORD: ci-only-not-a-secret
+      VAULTIC_POSTGRES_PORT: "5442"
+      VAULTIC_REDIS_PORT: "6390"
+      VAULTIC_KAFKA_PORT: "9094"
+      VAULTIC_REQUIRE_SERVICES: "1"
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Migrations (an empty database, then status)
+        run: |
+          python -m vaultic.infra.db migrate
+          python -m vaultic.infra.db status
+
+      # migrations, auth + route coverage, both audit stores and the migration, Redis down, the stream
+      # history through Kafka (a 200-event synthetic replay with the no-future-information check)
+      - name: Integration tests
+        run: python -m pytest -q -m integration -rs tests/test_infra_db.py tests/test_auth.py tests/test_records_pg.py tests/test_cache.py tests/test_stream.py
+
+      - name: Platform script dry run
+        shell: pwsh
+        run: |
+          try { ./tools/platform.ps1 up -DryRun -EnvFile .env.example }
+          catch {
+            $lines = ($_ | Out-String -Width 300).Split([Environment]::NewLine) | Where-Object { $_.Trim() }
+            Write-Host ("::error::platform.ps1: " + ($lines -join " | ")); exit 1
+          }
+
+      - name: Benchmark (synthetic; shows it runs, numbers not asserted)
+        run: |
+          python -m vaultic.infra.bench --synthetic --runs 1 --out "$RUNNER_TEMP/bench.json"
+          python -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['synthetic'] and d['runs']; print(d['median_of_runs'])" "$RUNNER_TEMP/bench.json"

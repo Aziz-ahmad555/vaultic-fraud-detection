@@ -36,6 +36,7 @@ CSRF_HEADER = "X-Vaultic-CSRF"
 ROUTE_ROLES: dict[tuple[str, str], str] = {
     # login itself (D235)
     ("GET", "/api/auth/mode"): PUBLIC,
+    ("GET", "/api/health"): PUBLIC,  # which services answer (D244)
     ("POST", "/api/auth/login"): PUBLIC,
     ("POST", "/api/auth/refresh"): PUBLIC,
     ("POST", "/api/auth/logout"): PUBLIC,
@@ -60,6 +61,7 @@ ROUTE_ROLES: dict[tuple[str, str], str] = {
     ): "analyst",  # refused for everyone (D129), and the refusal is audited
     ("POST", "/api/feedback/{tid}"): "analyst",
     ("GET", "/api/feedback/{tid}"): "analyst",  # with VAULTIC_STORE=postgres only (D240)
+    ("GET", "/api/stream/decisions"): "analyst",  # stream-scored decisions (D246)
     ("GET", "/api/whatif"): "analyst",
     ("GET", "/api/audit"): "analyst",
     ("GET", "/api/audit/verify"): "admin",

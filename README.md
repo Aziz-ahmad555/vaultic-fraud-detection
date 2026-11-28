@@ -91,3 +91,63 @@ Before committing: `pre-commit install` once. The hooks (ruff, black, and a chec
 data, databases, models and `.env`) use the tools in `.venv`, so commit with it activated.
 `requirements.txt` pins the full environment; `legacy/fyp1/requirements.txt` is FYP-1's own list. For FYP-1, see
 [`legacy/fyp1/README.md`](legacy/fyp1/README.md).
+
+## Platform (Sprint 3)
+
+A local platform around the demo: PostgreSQL, login with roles, Redis and a Kafka replay with a stream
+scorer. It is built for a local demonstration on one machine: no TLS, one node of everything, not hardened
+for a network. The full guide is [`docs/PLATFORM.md`](docs/PLATFORM.md); the decisions are D230-D246.
+
+**Requirements:** Docker Desktop (WSL2, disk image on drive E), the project venv, Node for the dashboard,
+and a filled-in `.env` (`POSTGRES_PASSWORD`; for login `VAULTIC_AUTH=jwt` and `VAULTIC_JWT_SECRET`; the
+test users' passwords `VAULTIC_SEED_PASSWORD_ANALYST1` / `_ADMIN1`). The data files are needed as for the
+research code.
+
+**One command:**
+
+```powershell
+powershell -File tools/platform.ps1 up        # -Profile db | cache | stream | full (default)
+powershell -File tools/platform.ps1 status
+powershell -File tools/platform.ps1 down      # data kept; -Wipe deletes the vaultic-* volumes after asking
+```
+
+`up` checks the free disk space (D239), starts the compose services and waits for their health checks,
+migrates, seeds the test users when their passwords are in `.env`, and starts the API and the dashboard.
+It prints the URLs and the user names, never a password. Every compose command runs with `-p vaultic`, so
+another compose project on the same machine is never touched. On Linux: `make platform-up`,
+`make platform-status`, `make platform-down`.
+
+**Modes:**
+- **No Docker:** `uvicorn services.api.demo_server:app` works as before, without login (labelled demo mode).
+- **Platform:** the API (`python -m vaultic.infra.serve`) with PostgreSQL records (`VAULTIC_STORE=postgres`),
+  login (`VAULTIC_AUTH=jwt`), the Redis cache (`VAULTIC_CACHE=redis`), and the Kafka replay
+  (`python -m vaultic.infra.replay`) into the stream scorer (`python -m vaultic.infra.scorer`).
+
+**Proven, not assumed:**
+- **Stream parity (D245):** the first 10,000 test-period transactions through Kafka. The stream scorer's
+  features match the frozen offline features within 1e-6, and its MVAF and B5 scores match the final
+  run's within 1e-12 (`research/tables/platform/stream_parity.json`).
+- **No future information:** the scorer's history holds only the rows before the replay and the events
+  it has consumed.
+  The label curtain was **not exercised** by the parity run (days 151-153 are shorter than the 30-day
+  label delay); its guard is covered by the unit tests.
+- **CI:** an `integration` job runs the platform tests against real PostgreSQL, Redis and Kafka on every
+  push.
+
+**Measured** (one laptop CPU, Docker running, copilot off, one scorer; median of three runs;
+`research/tables/platform/bench.json`):
+
+| What | Median of 3 runs |
+|---|---|
+| Stream end-to-end per event (send to `tx.scored`, 120 events at 1/s) | p50 0.59 s, p95 1.03 s, p99 1.42 s |
+| One scorer's throughput (500 events at once) | 1.46 events/s |
+| `/api/day-summary` over HTTP: without Redis / with Redis (hit) | p50 6 ms / 3 ms (p95 9 / 3 ms) |
+| `/api/alerts` over HTTP: without Redis / with Redis (hit) | p50 497 ms / 21 ms (p95 796 / 31 ms) |
+| `/api/network` over HTTP: without Redis / with Redis (hit) | p50 7 ms / 3 ms (p95 10 / 4 ms) |
+| `/api/queues` over HTTP: without Redis / with Redis (hit) | p50 135 ms / 7 ms (p95 148 / 10 ms) |
+| Login (Argon2id) | p50 114 ms, p95 140 ms |
+
+Machine: Intel64 Family 6 Model 142 Stepping 12, GenuineIntel, 8 logical CPUs, 15.9 GB RAM, Windows-10-10.0.26200-SP0; commit `4809b48`. The stream window is the first 620 test-period transactions of day 151; the 10,000-transaction parity run, which also compares every row, ran at about 1 transaction per second.
+
+**Not measured or not claimed:** capacity or scale (the large load test is dropped, D31), more than one
+scorer, network latency between machines, and real-time behaviour beyond the numbers above.

@@ -18,6 +18,7 @@ from datetime import UTC
 from types import SimpleNamespace
 
 import pytest
+from conftest import service_unavailable
 from test_auth import _app_with, _platform
 from test_copilot_api import AS_OF, WHY, decision_answer
 from test_demo_server import _app, _bundle, _load_module
@@ -109,7 +110,7 @@ def pg():
         url = db.db_url()
         conn = db.connect(url, timeout=2)
     except Exception:  # noqa: BLE001 - no database here
-        pytest.skip("no PostgreSQL reachable (start it with `docker compose up -d`)")
+        service_unavailable("no PostgreSQL reachable (start it with `docker compose up -d`)")
     schema = f"test_{uuid.uuid4().hex[:12]}"
     conn.execute(f"CREATE SCHEMA {schema}")
     conn.execute(f"SET search_path TO {schema}")
@@ -386,6 +387,27 @@ def test_only_stream_decisions_are_written(pg):
         d.record(1000, "deny", 0.5, "v1")
     rows = d.for_transaction(1000)
     assert [(r["id"], r["source"], r["action"]) for r in rows] == [(i, "stream", "hold")]
+    j = d.record(1001, "allow", 0.01, "exp200-final")
+    assert [r["id"] for r in d.recent(10)] == [j, i]  # newest first (D246)
+    with pytest.raises(ValueError, match="limit"):
+        d.recent(0)
+
+
+@pytest.mark.integration
+def test_the_stream_decisions_route_reads_postgresql_and_says_why_without_it(pg, tmp_path):
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    DecisionStore(pg[1]).record(1000, "step_up", 0.7, "exp200-final")
+    r = TestClient(_pg_app(pg, tmp_path / "a")).get("/api/stream/decisions?limit=5")
+    assert r.status_code == 200 and [x["action"] for x in r.json()] == ["step_up"]
+    mod = _load_module()
+    bundle = _bundle(tmp_path / "b")
+    _app(mod, bundle)
+    plain = _platform().with_login(mod.create_app(bundle, runs_dir=bundle.parent / "runs",
+                                                  audit_store=SQLiteAuditStore(tmp_path / "a.sqlite")),
+                                   None, announce=lambda *_: None)  # fmt: skip
+    r = TestClient(plain).get("/api/stream/decisions")
+    assert r.status_code == 501 and "VAULTIC_STORE=postgres" in r.json()["detail"]
 
 
 def _synthetic_log(path, n=500):

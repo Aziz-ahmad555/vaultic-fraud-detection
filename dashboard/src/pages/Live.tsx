@@ -7,6 +7,7 @@ import { DecisionBadge, RiskCell, setText } from "../components/Badges";
 import { Braid } from "../components/Braid";
 import { topReason } from "../components/Reasons";
 import { Empty } from "../components/States";
+import { StreamDecisions } from "../components/StreamDecisions";
 import { fmtClock, fmtMoney2 } from "../lib/format";
 import { useApp } from "../state/app";
 
@@ -109,6 +110,8 @@ export function Live() {
           {shown.length} of {rows.length} shown
         </span>
       </div>
+
+      {DATA_SOURCE === "http" && <StreamDecisions />}
 
       <section className="pane">
         {shown.length === 0 ? (
