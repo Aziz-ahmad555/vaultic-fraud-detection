@@ -58,6 +58,9 @@ def test_up_runs_the_steps_in_order_with_the_project_name_and_prints_no_password
     assert "not seeding" in out and "VAULTIC_SEED_PASSWORD_ADMIN1" in out  # one password is missing
     assert "vaultic.infra.users seed" not in "\n".join(lines)
     assert "pg-secret-value" not in out and "analyst-secret-1" not in out
+    # D247: the dashboard listens on the API's host, so the SameSite=strict refresh cookie is sent
+    dashboard = next(ln for ln in lines if "start dashboard" in ln)
+    assert "npm run dev -- --host 127.0.0.1" in dashboard
 
 
 def test_up_seeds_when_both_passwords_are_in_env_and_profiles_choose_the_services(tmp_path):

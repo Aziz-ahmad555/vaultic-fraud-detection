@@ -138,7 +138,7 @@ switch ($Command) {
         $apiEnv = @{ "VAULTIC_ENV_FILE" = $EnvFile; "PYTHONPATH" = (Join-Path $Repo "src") }
         if ($Profile -eq "cache" -or $Profile -eq "full") { $apiEnv["VAULTIC_CACHE"] = "redis" }
         Start-Background "api" $Python @("-m", "vaultic.infra.serve", "--port", "$ApiPort") $Repo $apiEnv
-        Start-Background "dashboard" "cmd.exe" @("/c", "npm", "run", "dev") (Join-Path $Repo "dashboard") `
+        Start-Background "dashboard" "cmd.exe" @("/c", "npm", "run", "dev", "--", "--host", "127.0.0.1") (Join-Path $Repo "dashboard") `
             @{ "VITE_DATA_SOURCE" = "http"; "VITE_API_URL" = "http://127.0.0.1:$ApiPort" }
         Write-Host ""
         Write-Host "API        http://127.0.0.1:$ApiPort  (health: http://127.0.0.1:$ApiPort/api/health)"

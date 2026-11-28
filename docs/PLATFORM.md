@@ -170,8 +170,8 @@ curl http://127.0.0.1:8000/api/health       # {"api": "up", "redis": "up", "post
 
 ```bash
 docker compose --profile stream up -d                       # PostgreSQL + Kafka
-python -m vaultic.infra.scorer                              # waits for tx.raw (loads the system, about 1 min)
-python -m vaultic.infra.replay --start-day 151 --rows 3000 --speed max
+python -m vaultic.infra.replay --start-day 151 --rows 3000 --speed max   # first: it recreates the topics
+python -m vaultic.infra.scorer                              # then: reads tx.raw from the start (loads the system, about 1 min)
 python -m vaultic.infra.stream_parity --n 10000             # the parity proof (heavy, about 2 h)
 ```
 
