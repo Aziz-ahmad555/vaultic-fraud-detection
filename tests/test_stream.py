@@ -20,6 +20,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import pytest
+from conftest import service_unavailable
 
 from vaultic.data.load import SECONDS_PER_DAY as DAY
 from vaultic.features.graph import EventIndex
@@ -129,7 +130,8 @@ def test_the_history_holds_only_pre_replay_rows_and_consumed_events():
     uid = h.uid_for(first)
     # the stored day-151 row of this customer (t = 151d + 50 s) exists in the base store, never here
     assert 1004 not in set(h.df.iloc[h.before(h.uid_rows.get(uid), START + 10**6)]["TransactionID"])
-    assert h.next_uid > int(base.uid.max())  # new customers never get an offline code
+    # a new customer gets the offline numbering: the count of customers seen, never a pre-replay code
+    assert h.next_uid == len(np.unique(base.uid[: h.n_pre]))
 
 
 def test_an_event_sees_earlier_events_and_never_later_ones():
@@ -255,7 +257,9 @@ def test_a_replay_through_kafka_comes_back_complete_and_in_order():
     try:
         kafka.admin().list_topics(timeout=3)
     except Exception:  # noqa: BLE001 - no Kafka here
-        pytest.skip("no Kafka reachable (start it with `docker compose --profile stream up -d`)")
+        service_unavailable(
+            "no Kafka reachable (start it with `docker compose --profile stream up -d`)"
+        )
     from confluent_kafka import KafkaError, TopicPartition
 
     topics = (
@@ -282,3 +286,123 @@ def test_a_replay_through_kafka_comes_back_complete_and_in_order():
     assert [m["seq"] for m in got] == list(range(len(df)))
     assert [m["tx"]["TransactionID"] for m in got] == df["TransactionID"].tolist()
     assert all("isFraud" not in m["tx"] for m in got)
+
+
+def _synthetic_stream(n=200, seed=0):
+    """n events over days 151-152: four known customers and one new one, ties in time included."""
+    rng = np.random.default_rng(seed)
+    people = {7: (300, 1), 8: (310, 3), 9: (320, 100), 11: (330, 151)}  # card -> (addr, day - D1)
+    secs = np.sort(rng.integers(0, 2 * DAY, n))
+    spec = []
+    for sec in secs:
+        card = int(rng.choice(list(people)))
+        addr, anchor = people[card]
+        day = 151 + int(sec // DAY)
+        spec.append((day, int(sec % DAY), card, addr, day - anchor, str(rng.choice(["a.com", "b.com"])),
+                     rng.choice(["dev1", "dev2", None]), int(rng.random() < 0.1)))  # fmt: skip
+    return spec
+
+
+def _offline_view(base, q):
+    """The same view from the FULL data (every row, the future included) with strictly-before queries:
+    what an offline, point-in-time computation sees."""
+    from vaultic.features.behavioral import ENTITIES, _entity_key
+    from vaultic.features.graph import build_edges
+    from vaultic.live.store import uid_key_strings
+
+    t = int(q["TransactionDT"].iloc[0])
+    uid = int(base.key_to_uid[uid_key_strings(q)[0]])
+    hist = base.before(base.uid_rows.get(uid), t)
+    rows = base.df.iloc[hist]
+    ent = {}
+    for name, cols in ENTITIES.items():
+        key = _entity_key(q, cols)[0]
+        ent[name] = (
+            len(base.before(base.entity_rows[name].get(key), t)) if key is not None else None
+        )
+    e = build_edges(q.reset_index(drop=True), pd.Series([uid]))
+    node = e["node"].to_numpy()
+    times = np.full(len(e), t)
+    return (tuple(rows["TransactionID"]), tuple(rows["TransactionAmt"]), tuple(sorted(ent.items())),
+            tuple(base.graph["edge"].count_before(node, times)),
+            tuple(base.graph["firsts"].count_before(node, times)))  # fmt: skip
+
+
+@pytest.mark.integration
+def test_a_200_event_synthetic_replay_through_kafka_sees_exactly_the_past():
+    """The CI integration job's stream check (D246): 200 events through the broker; for every event the
+    stream history's view equals the offline strictly-before view of the full data."""
+    from vaultic.infra import kafka
+    from vaultic.infra.replay import publish
+    from vaultic.live.store import _graph_indexes, uid_key_strings
+
+    try:
+        kafka.admin().list_topics(timeout=3)
+    except Exception:  # noqa: BLE001 - no Kafka here
+        service_unavailable(
+            "no Kafka reachable (start it with `docker compose --profile stream up -d`)"
+        )
+    from confluent_kafka import KafkaError, TopicPartition
+
+    full = _rows(BASE[:4] + _synthetic_stream())  # the "offline" data: history + the 200 events
+    full["TransactionID"] = np.arange(1000, 1000 + len(full))
+    base = _store(full)
+    base.graph = _graph_indexes(full, base.uid, base.splits, lambda *_: None)
+    window = full[full["TransactionDT"] >= START].reset_index(drop=True)
+    topics = ("vaultic-test2.tx.raw", "vaultic-test2.tx.scored", "vaultic-test2.alerts",
+              "vaultic-test2.feedback")  # fmt: skip
+    sent = publish(window, speed=None, topics=topics, log=lambda *_: None)
+    h = S.StreamHistory.from_store(base, START, log=lambda *_: None)
+    c = kafka.consumer(f"vaultic-test-{sent['run']}")
+    c.assign([TopicPartition(topics[0], 0, 0)])
+    done = 0
+    try:
+        while done < len(window):
+            m = c.poll(10.0)
+            assert m is not None, "timed out"
+            if m.error() and m.error().code() == KafkaError._PARTITION_EOF:
+                continue
+            msg = S.decode(m.value())
+            q = S.row_from_message(msg["tx"], base.df.iloc[:0])
+            h.check_next(msg["seq"], int(q["TransactionDT"].iloc[0]))
+            assert _view(h, q) == _offline_view(base, q), f"event {msg['seq']}"
+            u = h.uid_for(q)
+            assert u == int(base.key_to_uid[uid_key_strings(q)[0]])  # the offline code itself
+            h.consume(msg["seq"], q, u)
+            done += 1
+    finally:
+        c.close()
+        kafka.admin().delete_topics(list(topics))
+    assert done == 200
+
+
+def test_the_stream_builds_a_days_window_graph_exactly_as_offline():
+    """D245 note 2026-11-28: day 152's window graph built by the stream from the consumed day-151 events
+    equals the offline one from the full data: same nodes in the same order, same component and Louvain
+    labels, same group statistics; and the stream's uid codes are the offline codes."""
+    from vaultic.live.store import _graph_indexes, _structure_snapshot, uid_key_strings
+
+    full = _rows(BASE[:4] + _synthetic_stream(n=120, seed=3))
+    full["TransactionID"] = np.arange(1000, 1000 + len(full))
+    base = _store(full)
+    offline_graph = _graph_indexes(full, base.uid, base.splits, lambda *_: None)
+    offline = _structure_snapshot(offline_graph["struct_edges"], 152, base.splits.label_delay_days)
+    h = S.StreamHistory.from_store(base, START, log=lambda *_: None)
+    day151 = full[(full["TransactionDT"] >= START) & (full["TransactionDT"] < 152 * DAY)]
+    for i, (_, r) in enumerate(day151.iterrows()):
+        q = S.row_from_message(
+            S.decode(S.encode(i, "t", r, S.raw_columns(full.columns)))["tx"], full.iloc[:0]
+        )
+        u = h.uid_for(q)
+        assert u == int(base.key_to_uid[uid_key_strings(q)[0]])
+        h.consume(i, q, u)
+    stream = h._snapshot(152)
+    assert set(stream) == set(offline) == {"comp", "comm"}
+    for part in ("comp", "comm"):
+        (ng, st), (ong, ost) = stream[part], offline[part]
+        assert list(ng.index) == list(ong.index)  # the node numbering
+        assert (ng.to_numpy() == ong.to_numpy()).all()  # the labels
+        pd.testing.assert_frame_equal(st, ost)  # the group statistics
+    # the pre-offline-order build (pre edges first, then per consumed row) numbers nodes differently
+    raw = pd.concat([h._pre_struct, *h._new_struct], ignore_index=True)
+    assert list(pd.unique(raw["node"])) != list(ong.index) or len(ong) < 3

@@ -11,8 +11,10 @@ store, but it holds, by construction, nothing else:
 
 Its customer and entity indexes, its uid-key map and its graph event indexes (the pre-replay EventIndex plus
 a growing index of consumed events) are built from those two parts only; a day's window-graph partitions are
-computed from them when the day's first event is scored. New customers get new uid codes, never an offline
-code. Guards (D245, 5):
+computed from them when the day's first event is scored, exactly as offline: the visible edges in the offline
+order (entity type as build_edges lists them, then row), so the node numbering, the edge insertion order and the
+Louvain seed are the offline ones (D245 note 2026-11-28). A new customer gets the code the offline numbering
+gives, the number of distinct customers seen so far, never a code of the pre-replay history. Guards (D245, 5):
 - consume() refuses a sequence gap and an earlier TransactionDT than the last one (StreamOrderError);
 - before() refuses to answer at a time earlier than the newest consumed event and, with `checks` on, asserts
   that no returned row has time >= t (StreamLeakError);
@@ -38,6 +40,7 @@ from vaultic.data.load import SECONDS_PER_DAY
 
 DERIVED = ("day", "has_identity")  # computed by the consumer, never sent
 NOT_SENT = ("isFraud", *DERIVED)  # no label leaves the producer
+EDGE_TYPE_ORDER = {"card": 0, "address": 1, "device": 2, "email": 3, "uid": 4}  # build_edges
 UNKNOWN_LABEL = 0  # placeholder in the int isFraud column; never read before the curtain (guarded)
 
 
@@ -225,7 +228,12 @@ class StreamHistory:
                          for n, k in base.entity_keys.items()}  # fmt: skip
         h.entity_rows = {n: _Positions(r, n_pre) for n, r in base.entity_rows.items()}
         h.key_to_uid = dict(zip(uid_key_strings(pre), h._uid.view().tolist(), strict=True))
-        h.next_uid = int(np.max(base.uid)) + 1  # never an offline code
+        pre_codes = np.unique(h._uid.view())
+        if len(pre_codes) and not (pre_codes[0] == 0 and pre_codes[-1] == len(pre_codes) - 1):
+            raise RuntimeError("the pre-replay uid codes are not 0..K-1: new customers could not be numbered "
+                               "as offline (D245 note 2026-11-28)")  # fmt: skip
+        # the offline numbering (factorize in time order): the next code is the count of customers seen
+        h.next_uid = len(pre_codes)
         log(f"stream history: {n_pre:,} pre-replay rows (before t = {h.start_time})")
         pre_graph = _graph_indexes(pre.reset_index(drop=True), h._uid.view(), base.splits, log)
         h.grow = {k: GrowingIndex() for k in ("edge", "firsts", "pair", "labels")}
@@ -279,7 +287,7 @@ class StreamHistory:
         return code
 
     def uid_for(self, query: pd.DataFrame) -> int:
-        """The customer of a message: a known key's code, else a new code (never an offline code)."""
+        """The customer of a message: a known key's code, else the next code (offline numbering)."""
         from vaultic.live.store import uid_key_strings
 
         key = uid_key_strings(query)[0]
@@ -382,12 +390,23 @@ class StreamHistory:
 
         if day * SECONDS_PER_DAY <= self.start_time and day in self._stored_structure:
             return self._stored_structure[day]
-        struct = pd.concat([self._pre_struct, *self._new_struct], ignore_index=True)
+        struct = offline_order(pd.concat([self._pre_struct, *self._new_struct], ignore_index=True))
         if self.checks and len(struct) and int(struct["time"].max()) >= (day + 1) * SECONDS_PER_DAY:
             raise StreamLeakError(
                 f"the window graph of day {day} was asked after later days were held"
             )
         return _structure_snapshot(struct, day, self.label_delay)
+
+
+def offline_order(edges: pd.DataFrame) -> pd.DataFrame:
+    """Edges in the order features/graph.build_edges produces them over the whole data: by entity type
+    (card, address, device, email, uid), then by row. The window graph's node numbering (pd.unique) and so
+    its Louvain communities depend on this order (D245 note 2026-11-28)."""
+    rank = edges["type"].map(EDGE_TYPE_ORDER)
+    if rank.isna().any():
+        raise ValueError(f"unknown edge types: {sorted(set(edges['type'][rank.isna()]))}")
+    order = np.lexsort((edges["row"].to_numpy(), rank.to_numpy()))
+    return edges.iloc[order].reset_index(drop=True)
 
 
 # ---- messages ------------------------------------------------------------------------------------------

@@ -7,7 +7,7 @@ The replay producer sends the window (raw columns only) to tx.raw; the stream sc
 order and, per transaction, computes the features from its StreamHistory (pre-replay rows + consumed events)
 and scores them. Each is compared with the offline frozen features (every column within 1e-6, NaN on the
 same columns) and the stored EXP-200-final MVAF and B5 scores (within 1e-12), as D183/D189. The uid
-grouping must be the same as offline (codes may differ: a new customer never gets an offline code), and
+grouping and the codes themselves must be the same as offline (D245 note 2026-11-28), and
 tx.scored must hold one message per message sent. The history's checks are on (StreamHistory.before()
 asserts no row at or after t is used).
 
@@ -40,6 +40,9 @@ class Grouping:
         self.fwd: dict[int, int] = {}
         self.back: dict[int, int] = {}
         self.mismatches = 0
+        self.code_mismatches = (
+            0  # the codes themselves equal the offline ones (D245 note 2026-11-28)
+        )
 
     def add(self, stream_uid: int, offline_uid: int) -> None:
         a, b = self.fwd.setdefault(stream_uid, offline_uid), self.back.setdefault(
@@ -47,6 +50,7 @@ class Grouping:
         )
         if a != offline_uid or b != stream_uid:
             self.mismatches += 1
+        self.code_mismatches += int(stream_uid != offline_uid)
 
 
 def run(n: int = N, log=print, out: Path | None = OUT, env=None) -> dict:
@@ -133,7 +137,7 @@ def run(n: int = N, log=print, out: Path | None = OUT, env=None) -> dict:
                 el = time.perf_counter() - started_scoring
                 log(f"stream parity {done:,}/{sent['sent']:,} ({el:.0f} s, {done / el:.2f} tx/s); "
                     f"max feature diff {max(worst.values()) if worst else 0.0:.2e}, "
-                    f"MVAF {score_diff['MVAF']:.2e}, B5 {score_diff['B5']:.2e}, uid mismatches {grouping.mismatches}")  # fmt: skip
+                    f"MVAF {score_diff['MVAF']:.2e}, B5 {score_diff['B5']:.2e}, uid mismatches {grouping.mismatches}/{grouping.code_mismatches}")  # fmt: skip
     finally:
         p.flush(60)
         c.close()
@@ -141,7 +145,8 @@ def run(n: int = N, log=print, out: Path | None = OUT, env=None) -> dict:
     lat = np.asarray(scorer.latency[1:])  # the first message also builds the history
     failing = {k: v for k, v in worst.items() if v > FEATURE_TOLERANCE}
     passed = (not failing and all(v <= SCORE_TOLERANCE for v in score_diff.values())
-              and grouping.mismatches == 0 and scored == sent["sent"] == done)  # fmt: skip
+              and grouping.mismatches == 0 and grouping.code_mismatches == 0
+              and scored == sent["sent"] == done)  # fmt: skip
     h = scorer.history
     result = {
         "step": "Sprint 3 step 3.5 (D245)",
@@ -158,7 +163,8 @@ def run(n: int = N, log=print, out: Path | None = OUT, env=None) -> dict:
         "failing_features": dict(sorted(failing.items(), key=lambda x: -x[1])[:25]),
         "max_score_diff": score_diff,
         "uid_grouping_mismatches": grouping.mismatches,
-        "new_customers": int(h.next_uid - (int(np.max(store.uid)) + 1)),
+        "uid_code_mismatches": int(grouping.code_mismatches),
+        "new_customers": int(h.next_uid - len(np.unique(store.uid[: h.n_pre]))),
         "messages_sent": sent["sent"], "tx_scored": int(scored),
         "decisions": decisions, "alerts": alerts,
         "checks": {"before_assertion": h.checks, "order_and_gaps": True, "label_curtain": True},
