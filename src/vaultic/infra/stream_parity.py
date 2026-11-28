@@ -53,6 +53,18 @@ class Grouping:
         self.code_mismatches += int(stream_uid != offline_uid)
 
 
+def curtain_check(first_day: int, last_day: int, label_delay: int) -> str:
+    """What the parity run says about the label curtain (D245 note 2). The scorer checks the curtain
+    before every event, but it can only fire when a consumed row is label_delay days old, so a
+    shorter window does not exercise it; the guard itself is covered by the unit tests."""
+    if last_day - first_day < label_delay:
+        return (
+            f"not exercised (window days {first_day}-{last_day} < {label_delay}-day label delay; "
+            "guard covered by unit tests)"
+        )
+    return f"checked before every event; window days {first_day}-{last_day} reach the {label_delay}-day delay"
+
+
 def run(n: int = N, log=print, out: Path | None = OUT, env=None) -> dict:
     from confluent_kafka import KafkaError, TopicPartition
 
@@ -148,14 +160,14 @@ def run(n: int = N, log=print, out: Path | None = OUT, env=None) -> dict:
               and grouping.mismatches == 0 and grouping.code_mismatches == 0
               and scored == sent["sent"] == done)  # fmt: skip
     h = scorer.history
+    first_day = int(window["TransactionDT"].iloc[0] // 86400)
+    last_day = int(window["TransactionDT"].iloc[-1] // 86400)
     result = {
         "step": "Sprint 3 step 3.5 (D245)",
         "generated": datetime.now(UTC).isoformat(timespec="seconds"),
         "passed": bool(passed),
         "n": int(done),
-        "window": {"first_day": int(window["TransactionDT"].iloc[0] // 86400),
-                   "last_day": int(window["TransactionDT"].iloc[-1] // 86400),
-                   "pre_replay_rows": int(h.n_pre)},  # fmt: skip
+        "window": {"first_day": first_day, "last_day": last_day, "pre_replay_rows": int(h.n_pre)},
         "feature_tolerance": FEATURE_TOLERANCE, "score_tolerance": SCORE_TOLERANCE,
         "features_compared": len(cols or []),
         "max_feature_diff": max(worst.values()) if worst else 0.0,
@@ -167,7 +179,8 @@ def run(n: int = N, log=print, out: Path | None = OUT, env=None) -> dict:
         "new_customers": int(h.next_uid - len(np.unique(store.uid[: h.n_pre]))),
         "messages_sent": sent["sent"], "tx_scored": int(scored),
         "decisions": decisions, "alerts": alerts,
-        "checks": {"before_assertion": h.checks, "order_and_gaps": True, "label_curtain": True},
+        "checks": {"before_assertion": h.checks, "order_and_gaps": True,
+                   "label_curtain": curtain_check(first_day, last_day, h.label_delay)},  # fmt: skip
         "seconds": {"load": round(loaded), "replay_publish": sent["seconds"],
                     "scoring": round(time.perf_counter() - started),
                     "per_tx_p50_ms": float(np.percentile(lat, 50)) if len(lat) else None,

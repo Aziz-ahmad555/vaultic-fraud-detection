@@ -219,6 +219,8 @@ python -m vaultic.infra.stream_parity --n 10000             # the parity proof (
   - MVAF differs by at most 2.8e-16, and B5 by 0.
   - The uid grouping and the codes match exactly, including 2,705 new customers.
   - 10,000 messages were sent and 10,000 landed on `tx.scored`.
+  - **Label curtain: not exercised** in this run. Days 151-153 are shorter than the 30-day label delay,
+    so no consumed row reached its curtain; the guard is covered by the unit tests (`tests/test_stream.py`).
   - The first run failed from day 152 on, before the window-graph fix.
 - **Speed (measured, one laptop CPU, during the parity run):** the scorer took a median of 1.0 s and a p95
   of 1.4 s per transaction (features and scoring, no explanation). That is about 1 transaction per second

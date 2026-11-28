@@ -406,3 +406,13 @@ def test_the_stream_builds_a_days_window_graph_exactly_as_offline():
     # the pre-offline-order build (pre edges first, then per consumed row) numbers nodes differently
     raw = pd.concat([h._pre_struct, *h._new_struct], ignore_index=True)
     assert list(pd.unique(raw["node"])) != list(ong.index) or len(ong) < 3
+
+
+def test_the_parity_file_says_the_label_curtain_was_not_exercised_in_a_short_window():
+    from vaultic.infra.stream_parity import curtain_check
+
+    msg = curtain_check(151, 153, 30)
+    assert (
+        msg.startswith("not exercised") and "151-153 < 30-day" in msg
+    )  # D245 note 2: no constant True
+    assert curtain_check(151, 181, 30).startswith("checked before every event")

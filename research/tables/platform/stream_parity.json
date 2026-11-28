@@ -32,7 +32,7 @@
   "checks": {
     "before_assertion": true,
     "order_and_gaps": true,
-    "label_curtain": true
+    "label_curtain": "not exercised (window days 151-153 < 30-day label delay; guard covered by unit tests)"
   },
   "seconds": {
     "load": 47,

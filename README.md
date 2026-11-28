@@ -129,6 +129,8 @@ another compose project on the same machine is never touched. On Linux: `make pl
   run's within 1e-12 (`research/tables/platform/stream_parity.json`).
 - **No future information:** the scorer's history holds only the rows before the replay and the events
   it has consumed.
+  The label curtain was **not exercised** by the parity run (days 151-153 are shorter than the 30-day
+  label delay); its guard is covered by the unit tests.
 - **CI:** an `integration` job runs the platform tests against real PostgreSQL, Redis and Kafka on every
   push.
 
