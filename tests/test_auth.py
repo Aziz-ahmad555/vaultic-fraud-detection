@@ -16,6 +16,7 @@ import time
 
 import jwt
 import pytest
+from conftest import service_unavailable
 from fastapi.testclient import TestClient
 from test_demo_server import ROOT, _app, _bundle, _load_module
 
@@ -105,9 +106,9 @@ def test_every_api_route_has_exactly_one_role_rule_and_no_rule_is_stale(tmp_path
     mod.mount_copilot(app, SimpleNamespace())
     routes = _all_api_routes(app)
     rules = set(_platform().auth_api.ROUTE_ROLES)
-    # 5 auth + 20 demo backend + 1 label read (D240) + 1 health (D244) + 8 Test Lab + 3 Attack Lab
-    # + 4 copilot
-    assert len(routes) == 42
+    # 5 auth + 20 demo backend + 1 label read (D240) + 1 health (D244) + 1 stream decisions (D246)
+    # + 8 Test Lab + 3 Attack Lab + 4 copilot
+    assert len(routes) == 43
     assert routes - rules == set(), "routes without a role rule"
     assert rules - routes == set(), "role rules for routes that do not exist"
     roles = _platform().auth_api.ROUTE_ROLES
@@ -319,7 +320,7 @@ def pg(tmp_path):
         url = db.db_url()
         conn = db.connect(url, timeout=2)
     except Exception:  # noqa: BLE001 - no database here
-        pytest.skip("no PostgreSQL reachable (start it with `docker compose up -d`)")
+        service_unavailable("no PostgreSQL reachable (start it with `docker compose up -d`)")
     schema = f"test_{uuid.uuid4().hex[:12]}"
     conn.execute(f"CREATE SCHEMA {schema}")
     conn.execute(f"SET search_path TO {schema}")

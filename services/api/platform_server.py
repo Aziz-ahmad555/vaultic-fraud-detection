@@ -122,6 +122,27 @@ def add_health(app, link, auth) -> None:
     app.add_api_route("/api/health", health, methods=["GET"])
 
 
+def add_stream_decisions(app) -> None:
+    """GET /api/stream/decisions (analyst): the newest decisions of the Kafka stream scorer (D245, D246),
+    from the decisions table; 501 without VAULTIC_STORE=postgres (the scorer writes them only there).
+    """
+    from vaultic.audit.pg_store import PostgresAuditStore
+
+    store = getattr(app.state, "audit", None)
+
+    def stream_decisions(limit: int = 50):
+        if not isinstance(store, PostgresAuditStore):
+            raise HTTPException(501, "Stream decisions are kept in PostgreSQL: start the API and the "
+                                     "scorer with VAULTIC_STORE=postgres (D240, D245).")  # fmt: skip
+        if not 1 <= limit <= 500:
+            raise HTTPException(422, "limit must be 1-500")
+        from vaultic.infra.stores import DecisionStore
+
+        return DecisionStore(store.url).recent(limit)
+
+    app.add_api_route("/api/stream/decisions", stream_decisions, methods=["GET"])
+
+
 def default_bundle_id() -> str:
     """The sha256 of the demo bundle: part of every response-cache key (D244)."""
     from vaultic.infra.cache import file_sha256
@@ -157,6 +178,7 @@ def with_login(app, auth="env", announce=_to_stderr, cache="env", bundle_id: str
     app.state.auth = auth
     with_records(app)
     add_health(app, link, auth)
+    add_stream_decisions(app)
     if link is not None:
         from vaultic.infra.cache import install_response_cache
 

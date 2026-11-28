@@ -71,6 +71,8 @@ class StreamScorer:
         t = int(query["TransactionDT"].iloc[0])
         if self.history is None:
             self.start(t, msg["run"])
+        if self.run is None:  # prepared ahead (start(t, None)); the first message names the run
+            self.run = msg["run"]
         if msg["run"] != self.run:
             raise RuntimeError(f"message of run {msg['run']} in run {self.run}: tx.raw mixes runs")
         h = self.history

@@ -44,6 +44,17 @@ export function configureAuth(baseUrl: string, fetchImpl?: Fetch): void {
   if (fetchImpl) baseFetch = fetchImpl;
 }
 
+/** The backend's base URL and fetch, for small modules outside the main Api (D246). */
+export function apiBase(): string {
+  return base;
+}
+export function apiFetch(): Fetch {
+  return baseFetch;
+}
+export function isMockSource(): boolean {
+  return mockSource;
+}
+
 export function getAuth(): AuthState {
   return state;
 }

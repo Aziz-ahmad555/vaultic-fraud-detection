@@ -8,6 +8,7 @@ import uuid
 from pathlib import Path
 
 import pytest
+from conftest import service_unavailable
 
 from vaultic.infra import db
 
@@ -99,7 +100,7 @@ def _reachable_url() -> str | None:
 def schema_conn():
     url = _reachable_url()
     if url is None:
-        pytest.skip("no PostgreSQL reachable (start it with `docker compose up -d`)")
+        service_unavailable("no PostgreSQL reachable (start it with `docker compose up -d`)")
     name = f"test_{uuid.uuid4().hex[:12]}"
     with db.connect(url) as conn:
         conn.execute(f"CREATE SCHEMA {name}")

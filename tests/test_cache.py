@@ -18,6 +18,7 @@ import inspect
 import time
 
 import pytest
+from conftest import service_unavailable
 from fastapi.testclient import TestClient
 from test_auth import PASSWORDS, SECRET, _login, _platform, _service
 from test_auth import pg as pg_conn  # noqa: F401 - the PostgreSQL fixture
@@ -386,7 +387,9 @@ def real_redis():
     try:
         client.ping()
     except Exception:  # noqa: BLE001 - no Redis here
-        pytest.skip("no Redis reachable (start it with `docker compose --profile cache up -d`)")
+        service_unavailable(
+            "no Redis reachable (start it with `docker compose --profile cache up -d`)"
+        )
     yield client
 
 

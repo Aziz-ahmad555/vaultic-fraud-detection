@@ -162,3 +162,13 @@ class DecisionStore:
                                 "decided_at FROM decisions WHERE transaction_id = %s ORDER BY id",
                                 (int(tid),)).fetchall()  # fmt: skip
         return [dict(r) for r in rows]
+
+    def recent(self, limit: int = 50) -> list[dict]:
+        """The newest stream decisions, newest first (the dashboard's stream view, D246)."""
+        if not 1 <= int(limit) <= 500:
+            raise ValueError("limit must be 1-500")
+        with self._connect() as conn:
+            rows = conn.execute("SELECT id, transaction_id, action, risk, model_version, decided_at FROM "
+                                "decisions WHERE source = 'stream' ORDER BY id DESC LIMIT %s",
+                                (int(limit),)).fetchall()  # fmt: skip
+        return [{**dict(r), "decided_at": r["decided_at"].isoformat()} for r in rows]
