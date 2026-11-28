@@ -25,7 +25,7 @@ param(
     [ValidateSet("db", "cache", "stream", "full")][string]$Profile = "full",
     [string]$EnvFile = "",
     [string]$Python = "",
-    [string]$StateDir = "E:\dev-cache\platform",
+    [string]$StateDir = "",
     [int]$ApiPort = 8000,
     [switch]$Wipe,
     [switch]$DryRun
@@ -37,6 +37,12 @@ $Project = "vaultic"
 
 if (-not $EnvFile) {
     if ($env:VAULTIC_ENV_FILE) { $EnvFile = $env:VAULTIC_ENV_FILE } else { $EnvFile = Join-Path $Repo ".env" }
+}
+if (-not $StateDir) {
+    # D239: logs and process ids on drive E on this Windows machine; the temp folder elsewhere (CI, Linux).
+    # Not $IsWindows: Windows PowerShell 5.1 does not have it.
+    if ([Environment]::OSVersion.Platform -eq "Win32NT") { $StateDir = "E:\dev-cache\platform" }
+    else { $StateDir = Join-Path ([IO.Path]::GetTempPath()) "vaultic-platform" }
 }
 if (-not $Python) {
     $venv = Join-Path $Repo ".venv\Scripts\python.exe"
