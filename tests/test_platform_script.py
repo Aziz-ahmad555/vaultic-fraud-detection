@@ -28,6 +28,11 @@ def _run(*args, env_file: Path) -> str:
     out = subprocess.run([SHELL, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
                           str(ROOT / "tools" / "platform.ps1"), *args, "-DryRun", "-EnvFile", str(env_file)],
                          capture_output=True, text=True, timeout=120)  # fmt: skip
+    if (
+        out.returncode != 0
+    ):  # one GitHub annotation per line, so the error is readable without the log
+        for line in (out.stderr or out.stdout).splitlines()[:20]:
+            print(f"::error::platform.ps1: {line}")
     assert out.returncode == 0, out.stdout + out.stderr
     return out.stdout
 

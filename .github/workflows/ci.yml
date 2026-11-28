@@ -111,7 +111,10 @@ jobs:
 
       - name: Platform script dry run
         shell: pwsh
-        run: ./tools/platform.ps1 up -DryRun -EnvFile .env.example
+        run: |
+          try { ./tools/platform.ps1 up -DryRun -EnvFile .env.example }
+          catch { Write-Host "::error::platform.ps1: $($_.Exception.Message) $($_.InvocationInfo.PositionMessage -replace '?
+', ' | ')"; exit 1 }
 
       - name: Benchmark (synthetic; shows it runs, numbers not asserted)
         run: |
