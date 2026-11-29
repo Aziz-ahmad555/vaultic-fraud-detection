@@ -131,3 +131,35 @@ def test_unknown_variant_is_refused():
     df, uid = _example()
     with pytest.raises(ValueError, match="variant"):
         daily_rings(df, uid, BIG, "email")
+
+
+def test_flag_threshold_rule_by_hand():
+    """D249: highest lift among thresholds flagging >= min rows; ties to the higher threshold.
+
+    10 rows, base fraud rate 3/10. Scores (label): .9 (1), .8 (0), .8 (1), .5 (0), .5 (1), NaN x5.
+    Candidates with >= 2 flagged: >= .8 -> 3 rows, 2 frauds, lift (2/3)/(3/10) = 2.22;
+    >= .5 -> 5 rows, 3 frauds, lift 2.0. Best: .8."""
+    from vaultic.reports.rings_dev import choose_flag_threshold
+
+    score = [0.9, 0.8, 0.8, 0.5, 0.5] + [np.nan] * 5
+    label = [1, 0, 1, 0, 1, 0, 0, 0, 0, 0]
+    out = choose_flag_threshold(score, label, min_flagged=2)
+    assert out["threshold"] == 0.8 and out["flagged"] == 3 and out["frauds"] == 2
+    np.testing.assert_allclose(out["lift"], (2 / 3) / 0.3)
+    # with min 1 the single .9 row (lift 1 / .3) wins
+    assert choose_flag_threshold(score, label, min_flagged=1)["threshold"] == 0.9
+
+
+def test_flag_threshold_ties_go_to_the_higher_threshold():
+    """>= .9 flags 2 rows with 1 fraud; >= .5 flags 4 rows with 2 frauds: same lift -> .9."""
+    from vaultic.reports.rings_dev import choose_flag_threshold
+
+    out = choose_flag_threshold([0.9, 0.9, 0.5, 0.5, np.nan], [1, 0, 1, 0, 0], min_flagged=2)
+    assert out["threshold"] == 0.9
+
+
+def test_flag_threshold_none_when_too_few_rows():
+    from vaultic.reports.rings_dev import choose_flag_threshold
+
+    out = choose_flag_threshold([0.9, np.nan], [1, 0], min_flagged=50)
+    assert out["threshold"] is None and out["flagged"] == 0
