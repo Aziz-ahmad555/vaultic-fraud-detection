@@ -1,0 +1,14 @@
+{
+ "name": "E7-gnn",
+ "trials": 20,
+ "best_val_pr_auc": 0.4147987648415369,
+ "params": {
+  "hidden": 128,
+  "lr": 0.0010165558775187275,
+  "weight_decay": 1.1981845126013873e-05,
+  "dropout": 0.1748127815197366
+ },
+ "best_epoch": 5,
+ "minutes": 290.07978622833326,
+ "scope": "validation days 128-150, seed 0; test period dropped before loading"
+}
