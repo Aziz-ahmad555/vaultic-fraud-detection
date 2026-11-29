@@ -93,7 +93,10 @@ $StateDir = '{state}'; $DryRun = $false
 if ([Environment]::OSVersion.Platform -eq "Win32NT") {{
     $exe = "cmd.exe"; $arguments = @("/c", "cmd /c ping -n 300 127.0.0.1 >nul")   # cmd -> cmd -> ping
 }} else {{
-    $exe = "sh"; $arguments = @("-c", "sh -c 'sleep 300; true'; true")             # sh -> sh -> sleep
+    # script files, not nested quotes: Start-Process on Linux joins and re-splits the arguments
+    Set-Content -Path (Join-Path $StateDir "child.sh") -Value "sleep 300; true"
+    Set-Content -Path (Join-Path $StateDir "parent.sh") -Value ("sh '" + (Join-Path $StateDir "child.sh") + "'; true")
+    $exe = "sh"; $arguments = @((Join-Path $StateDir "parent.sh"))                  # sh -> sh -> sleep
 }}
 Start-Background "tree" $exe $arguments '{state}' $null
 $id = [int](Get-Content (Join-Path $StateDir "tree.pid"))
@@ -103,7 +106,7 @@ while ($tree.Count -lt 3 -and (Get-Date) -lt $deadline)
 Write-Host ("TREE " + ($tree -join ","))
 if ('{orphan}' -eq 'yes') {{ Stop-Process -Id $id -Force; Start-Sleep -Milliseconds 500 }}
 Stop-Background "tree"
-$alive = @($tree | Where-Object {{ Get-Process -Id $_ -ErrorAction SilentlyContinue }})
+$alive = @($tree | Where-Object {{ Test-Alive $_ }})
 Write-Host ("ALIVE " + ($alive -join ","))
 Write-Host ("PIDFILE " + (Test-Path (Join-Path $StateDir "tree.pid")))
 """
@@ -115,6 +118,8 @@ def _tree(tmp_path, orphan: bool) -> dict:
                                    orphan="yes" if orphan else "no"), encoding="utf-8")  # fmt: skip
     out = subprocess.run([SHELL, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)],
                          capture_output=True, text=True, timeout=120)  # fmt: skip
+    for line in (out.stdout + out.stderr).splitlines()[:20]:  # readable in CI without the log
+        print(f"::warning::tree test: {line}")
     assert out.returncode == 0, out.stdout + out.stderr
     lines = dict(ln.split(" ", 1) if " " in ln else (ln, "") for ln in out.stdout.splitlines())
     return {"tree": [x for x in lines.get("TREE", "").split(",") if x],

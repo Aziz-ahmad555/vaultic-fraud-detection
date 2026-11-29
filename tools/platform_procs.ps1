@@ -85,7 +85,7 @@ function Stop-Background([string]$name) {
         foreach ($p in $ordered) { try { Stop-Process -Id $p -Force -ErrorAction Stop } catch {} }
         $deadline = (Get-Date).AddSeconds(10)
         do {
-            $left = @($ordered | Where-Object { Get-Process -Id $_ -ErrorAction SilentlyContinue })
+            $left = @($ordered | Where-Object { Test-Alive $_ })
             if ($left.Count -eq 0) { break }
             Start-Sleep -Milliseconds 200
         } while ((Get-Date) -lt $deadline)
@@ -93,6 +93,20 @@ function Stop-Background([string]$name) {
         else { Show-Step "$name stopped (pid $id and $($tree.Count - 1) process(es) it started)" }
     }
     Remove-Item $pidFile -Force -Confirm:$false
+}
+
+function Test-Alive([int]$id) {
+    # a killed Linux process stays listed as a zombie (state Z) until its parent reaps it: that counts as stopped
+    if (-not (Get-Process -Id $id -ErrorAction SilentlyContinue)) { return $false }
+    $stat = "/proc/$id/stat"
+    if ([Environment]::OSVersion.Platform -ne "Win32NT" -and (Test-Path $stat)) {
+        try {
+            $text = Get-Content $stat -Raw
+            $state = $text.Substring($text.LastIndexOf(")") + 2, 1)  # the field after "(name)"
+            if ($state -eq "Z" -or $state -eq "X") { return $false }
+        } catch {}
+    }
+    return $true
 }
 
 function Test-Running([string]$name) {
