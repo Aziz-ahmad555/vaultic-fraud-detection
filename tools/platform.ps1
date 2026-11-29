@@ -49,7 +49,7 @@ if (-not $Python) {
     if (Test-Path $venv) { $Python = $venv } else { $Python = "python" }
 }
 
-function Show-Step([string]$text) { Write-Host "-- $text" }
+. (Join-Path $PSScriptRoot "platform_procs.ps1")  # Show-Step, Start-/Stop-Background, Test-Running (D248)
 
 function Invoke-Step([string]$exe, [string[]]$arguments) {
     $line = "$exe " + (($arguments | ForEach-Object { if ($_ -match '\s') { '"' + $_ + '"' } else { $_ } }) -join " ")
@@ -81,35 +81,6 @@ function Read-EnvKeys {
         }
     }
     return $keys
-}
-
-function Start-Background([string]$name, [string]$exe, [string[]]$arguments, [string]$workdir, [hashtable]$extraEnv) {
-    $log = Join-Path $StateDir "$name.log"
-    $line = "$exe " + ($arguments -join " ")
-    if ($DryRun) { Write-Host "DRYRUN start $name in background: $line (log $log)"; return }
-    foreach ($k in $extraEnv.Keys) { Set-Item -Path "env:$k" -Value $extraEnv[$k] }
-    $p = Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory $workdir -PassThru -WindowStyle Hidden `
-        -RedirectStandardOutput $log -RedirectStandardError "$log.err"
-    Set-Content -Path (Join-Path $StateDir "$name.pid") -Value $p.Id -Encoding ascii
-    Show-Step "$name started (pid $($p.Id), log $log)"
-}
-
-function Stop-Background([string]$name) {
-    $pidFile = Join-Path $StateDir "$name.pid"
-    if (-not (Test-Path $pidFile)) { return }
-    $id = [int](Get-Content $pidFile)
-    if ($DryRun) { Write-Host "DRYRUN stop $name (pid $id and its child processes)"; return }
-    # the process and its children (npm starts node; python may start workers), by parent id
-    $children = Get-CimInstance Win32_Process -Filter "ParentProcessId=$id" -ErrorAction SilentlyContinue
-    foreach ($c in $children) { try { Stop-Process -Id $c.ProcessId -Force -ErrorAction Stop } catch {} }
-    try { Stop-Process -Id $id -Force -ErrorAction Stop; Show-Step "$name stopped (pid $id)" } catch { Show-Step "$name was not running" }
-    Remove-Item $pidFile -Force -Confirm:$false
-}
-
-function Test-Running([string]$name) {
-    $pidFile = Join-Path $StateDir "$name.pid"
-    if (-not (Test-Path $pidFile)) { return $false }
-    return [bool](Get-Process -Id ([int](Get-Content $pidFile)) -ErrorAction SilentlyContinue)
 }
 
 if (-not $DryRun) { New-Item -ItemType Directory -Force -Path $StateDir | Out-Null }
