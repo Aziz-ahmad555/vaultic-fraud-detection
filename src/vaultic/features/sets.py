@@ -17,7 +17,15 @@ EXTRA_FEATURES = {
     "all_views": ("behavioral", "graph", "anomaly", "sequence"),
     # E7 comparator (D249 section 2, D254): the tabular view + the setting-C graph features
     "tabular_graph": ("graph",),
+    # E6 (D249 section 1, D256): setting C primary is the existing graph file
+    "b5_graph_C": ("graph",),
 }
+# E6 settings A / B, the D250 entity sets and the delay sweep (features/graph_settings.py):
+# feature set b5_graph_A attaches data/features/graph-A_<uid>.parquet, and so on.
+_GRAPH_KINDS = ["graph-A", "graph-B"]
+_GRAPH_KINDS += [f"graph-{s}-{e}" for s in "ABC" for e in ("device", "card_device")]
+_GRAPH_KINDS += [f"graph-{s}-L{d}" for s in "BC" for d in (0, 7, 60)]
+EXTRA_FEATURES.update({"b5_" + k.replace("-", "_"): (k,) for k in _GRAPH_KINDS})
 # View feature sets (D89, views/definitions.py): the tabular view is b5 minus the label-derived
 # features; the behavioral view is the behavioral file + those label-derived base features.
 # For behavioral_view the harness passes, as `base`, the behavioral file plus only the
