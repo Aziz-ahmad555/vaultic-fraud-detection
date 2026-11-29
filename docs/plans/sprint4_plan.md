@@ -19,6 +19,12 @@ first `--final` run. One heavy job at a time (D73); `python tools/disk_space.py`
 | D7 | Rings: at least 3 uids sharing a card, device or address in a 30-day window; email excluded |
 | D8 | `torch_geometric` added to `requirements-torch.txt`; a second `.venv-torch` (about 1 GB) on E |
 
+Added after the novelty check (step 0, `research/literature/sprint4_novelty_check.md`): **D250**, a
+pre-registered descriptive sensitivity for Vesta's labelling rule. Rings and E6 graph features are
+also built from device-only and card + device links, with a count of test frauds linked to an
+earlier known fraud by email or billing address. It runs inside the same final runs. Steps 1, 2
+and 5 build both variants.
+
 ## Steps
 
 | # | Step | Days | Local checks |
