@@ -1,0 +1,22 @@
+{
+ "note": "development timing, validation only; test period dropped before loading",
+ "train_rows": 414542,
+ "validation_rows": 60602,
+ "features": 389,
+ "graph_nodes": 206764,
+ "batch_size": 1024,
+ "hidden": 64,
+ "fanout": [
+  10,
+  5
+ ],
+ "load_seconds": 29.2,
+ "timed_batches": 60,
+ "seconds_per_batch": 0.235,
+ "batches_per_epoch": 405,
+ "epoch_seconds_estimate": 95.0,
+ "validation_pass_seconds": 9.9,
+ "fallback_epoch_seconds": 1800,
+ "within_fallback": true,
+ "peak_rss_gb": 2.69
+}

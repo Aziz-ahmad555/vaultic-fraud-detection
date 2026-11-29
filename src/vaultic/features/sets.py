@@ -15,6 +15,8 @@ EXTRA_FEATURES = {
     "b5_anomaly": ("anomaly",),
     # F0 (D90): one model on every view's features concatenated
     "all_views": ("behavioral", "graph", "anomaly", "sequence"),
+    # E7 comparator (D249 section 2, D254): the tabular view + the setting-C graph features
+    "tabular_graph": ("graph",),
 }
 # View feature sets (D89, views/definitions.py): the tabular view is b5 minus the label-derived
 # features; the behavioral view is the behavioral file + those label-derived base features.
@@ -66,6 +68,7 @@ def design_matrix(df: pd.DataFrame, base: pd.DataFrame | None, name: str) -> pd.
     <kind>_only only the precomputed <kind> features (VIEW_ONLY), passed as base
     all_views   F0 (D90): b5 + behavioral + graph + anomaly + sequence features
     tabular_view     the tabular view (D89): b5 without the label-derived features
+    tabular_graph    E7 comparator (D254): the tabular view + the graph features
     behavioral_view  the behavioral view (D89): behavioral features + label-derived features
     """
     raw = df[raw_columns(df)]
@@ -75,6 +78,11 @@ def design_matrix(df: pd.DataFrame, base: pd.DataFrame | None, name: str) -> pd.
         if base is None or "uid" not in base:
             raise ValueError("feature set fyp1 needs a uid column")
         return build_fyp1_frame(df, base["uid"].set_axis(df.index))
+    if name == "tabular_graph":  # b5 + graph minus the label-derived base features
+        from vaultic.views.definitions import tabular_columns
+
+        X = design_matrix(df, base, "b5")
+        return X[tabular_columns(X.columns)]
     if name in EXTRA_FEATURES:
         return design_matrix(df, base, "b5")
     if name == "tabular_view":
