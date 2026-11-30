@@ -1,0 +1,20 @@
+# E6 final run (D249 section 1, D256, D258). Run ONLY with
+#   python -m vaultic.sprint4.final --exp EXP-106-final
+# (frozen-final: refused by the harness). Hyperparameters from the validation tuning (D257).
+id: EXP-106-final
+status: frozen-final
+venv: .venv
+question: "E6: graph leakage settings A / B / C on the test period (H3a-c, Holm F-E6)"
+settings:
+  A: {config: EXP-106-A-tuned, features: b5_graph_A}
+  B: {config: EXP-106-B-tuned, features: b5_graph_B}
+  C: {config: EXP-106-C-tuned, features: b5_graph_C}
+holm_family: [[A, C], [A, B], [B, C]]
+primary: [A, C]
+label_delay_days: 30
+c_without_hub: {drop_features: [g_shared_nonhub]}
+delay_sweep: {B: [0, 7, 60], C: [0, 7, 60]}   # descriptive; graph features only (review S3)
+entity_sets: [device, card_device]             # D250, descriptive
+b5_reference: EXP-009                          # stored Table 1 B5 test predictions
+seeds: [0, 1, 2, 3, 4]
+bootstrap: {n: 1000, seed: 0}

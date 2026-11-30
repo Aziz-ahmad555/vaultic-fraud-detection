@@ -40,7 +40,9 @@ VARIANTS = {
 MIN_UIDS = 3
 GROWTH_DAYS = 7
 PARTS = ("fraud_share", "density", "growth")
+# HR2 inputs as registered (D249 section 3, D258): in a flagged ring, ring score, ring size
 RING_FEATURES = ("r_in_ring", "r_score", "r_uids")
+HR2_FEATURES = ("r_flagged", "r_score", "r_uids")
 
 
 def fit_ring_hub_threshold(df: pd.DataFrame, uid: pd.Series, splits) -> float:
@@ -212,8 +214,11 @@ def ring_features(
     variant: str = "primary",
     label_delay_days: int = 30,
     window_days: int = 30,
+    flag_threshold: float | None = None,
 ) -> pd.DataFrame:
-    """r_in_ring, r_score, r_uids for every row of df (rows sorted by TransactionDT)."""
+    """r_in_ring, r_score, r_uids for every row of df (rows sorted by TransactionDT); with
+    `flag_threshold` (frozen from validation, D252) also r_flagged = r_score >= threshold
+    (0 outside rings)."""
     rings, members = daily_rings(df, uid, hub_threshold, variant, label_delay_days, window_days)
     out = pd.DataFrame(
         {"TransactionID": df["TransactionID"].to_numpy(), "r_in_ring": 0.0, "r_score": np.nan,
@@ -232,5 +237,7 @@ def ring_features(
         out.loc[found, "r_in_ring"] = 1.0
         out["r_score"] = hit["score"].to_numpy(dtype=float)
         out["r_uids"] = hit["uids"].to_numpy(dtype=float)
+    if flag_threshold is not None:
+        out["r_flagged"] = (out["r_score"].fillna(-np.inf) >= flag_threshold).astype(float)
     out.index = df.index
     return out

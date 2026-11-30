@@ -19,6 +19,9 @@ EXTRA_FEATURES = {
     "tabular_graph": ("graph",),
     # E6 (D249 section 1, D256): setting C primary is the existing graph file
     "b5_graph_C": ("graph",),
+    # EXP-130 HR2 (D249 section 3, D258): B5 + r_flagged / r_score / r_uids, attached in the
+    # final run from features/rings.py (no file: eval/run.py cannot load this set)
+    "b5_rings": ("rings",),
 }
 # E6 settings A / B, the D250 entity sets and the delay sweep (features/graph_settings.py):
 # feature set b5_graph_A attaches data/features/graph-A_<uid>.parquet, and so on.

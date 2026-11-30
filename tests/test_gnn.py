@@ -88,3 +88,17 @@ def test_gnn_search_space_is_the_logged_one():
         assert p.hidden in (32, 64, 128) and 1e-4 <= p.lr <= 3e-3
         assert 1e-6 <= p.weight_decay <= 1e-3 and 0.0 <= p.dropout <= 0.4
         assert (p.batch_size, p.fanout, p.max_epochs, p.patience) == (1024, (10, 5), 6, 2)
+
+
+@pytest.mark.parametrize("k", [2, 3, 4])
+def test_deleting_later_rows_leaves_earlier_scores_unchanged(k):
+    """D249 section 4 (review S5): a graph built on rows < k scores those rows exactly as the
+    graph built on all rows does (node codes change when rows go; scores must not)."""
+    df, g, X = _setup()
+    torch.manual_seed(0)
+    model = SageView(3, 8, 0.0).eval()
+    params = GnnParams(batch_size=8)
+    full = predict(model, g, X, np.arange(k), params)
+    df_k, uid = df.iloc[:k], _example()[1].iloc[:k]
+    g_k = TemporalGraph.from_frame(df_k, uid)
+    np.testing.assert_array_equal(full, predict(model, g_k, X[:k], np.arange(k), params))

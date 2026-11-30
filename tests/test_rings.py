@@ -84,6 +84,19 @@ def test_ring_features_by_hand():
     np.testing.assert_allclose(out["r_score"].to_numpy()[[6, 9]], [8 / 9, 8 / 9])
     assert out["r_uids"].to_numpy()[[6, 9]].tolist() == [3, 3]
     assert out.drop(index=[6, 9])[["r_score", "r_uids"]].isna().all().all()  # missing stays missing
+    assert "r_flagged" not in out
+
+
+def test_flagged_ring_feature_uses_the_frozen_threshold():
+    """D258 (S1): r_flagged = r_score >= threshold; rows outside rings are 0, not missing."""
+    df, uid = _example()
+    rings, _ = daily_rings(df, uid, BIG, "primary", label_delay_days=1, window_days=30)
+    norm = RankNormaliser.fit(rings, last_train_day=5)
+    kw = dict(label_delay_days=1, window_days=30)
+    low = ring_features(df, uid, BIG, norm, "primary", flag_threshold=8 / 9, **kw)
+    high = ring_features(df, uid, BIG, norm, "primary", flag_threshold=0.9, **kw)
+    assert low["r_flagged"].tolist() == [0, 0, 0, 0, 0, 0, 1, 0, 0, 1]
+    assert high["r_flagged"].tolist() == [0] * 10
 
 
 def test_hub_entities_are_left_out():

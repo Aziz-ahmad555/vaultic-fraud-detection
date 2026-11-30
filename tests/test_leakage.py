@@ -193,7 +193,7 @@ def test_real_graph_features_truncation_and_label_flip(name, delay):
     pd.testing.assert_frame_equal(full[keep], again[keep], check_exact=True)
 
 
-@pytest.mark.parametrize("variant", ["primary", "device"])
+@pytest.mark.parametrize("variant", ["primary", "device", "card_device"])
 @pytest.mark.parametrize("delay", [30, 1])
 @pytest.mark.parametrize("name", GRAPH_PARAMS)
 def test_real_ring_features_truncation_and_label_flip(name, delay, variant):
@@ -213,9 +213,9 @@ def test_real_ring_features_truncation_and_label_flip(name, delay, variant):
     if name == "real_days_1_75" and delay == 30 and variant == "primary":
         rings, _ = daily_rings(df, uid, hub, variant, delay, 30)
         assert (rings["known"] > 0).mean() > 0.1  # labels mature, so the flip test bites
-    norm = fit_ring_normaliser(df, uid, splits, hub, "primary", delay, 30)
+    norm = fit_ring_normaliser(df, uid, splits, hub, variant, delay, 30)
     kw = dict(hub_threshold=hub, normaliser=norm, variant=variant, label_delay_days=delay,
-              window_days=30)  # fmt: skip
+              window_days=30, flag_threshold=0.5)  # fmt: skip
     full = ring_features(df, uid, **kw)
     if variant == "primary":
         assert full["r_in_ring"].mean() > 0  # rings exist, so the test exercises them

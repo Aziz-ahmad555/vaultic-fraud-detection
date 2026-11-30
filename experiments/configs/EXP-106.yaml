@@ -1,6 +1,9 @@
 # Roadmap E6 (RQ3, Paper 1): how much does temporal leakage inflate graph-based detection?
 # A: all edges + all labels; B: all edges + delayed labels; C: past edges + delayed labels.
 # A - B isolates label leakage, B - C edge (future-structure) leakage. Same model and budget.
+# Planned stub, never run by the harness. The design that runs is D249 section 1 + D256
+# (feature sets b5_graph_A / b5_graph_B / b5_graph_C, tuned configs EXP-106-{A,B,C}-tuned)
+# and its frozen-final configs (D258).
 id: EXP-106
 roadmap: E6
 status: planned

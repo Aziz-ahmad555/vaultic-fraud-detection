@@ -20,12 +20,17 @@ Consequence: part of what graph features and ring flags "detect" on IEEE-CIS is 
 itself. A later transaction that shares an email or billing address with a confirmed fraud is
 fraud by construction. This holds even when the features are strictly point-in-time and
 label-delayed (D249), because the rule acts on the labels, not on the features. It bears on:
-- E6: the A − C and B − C gaps are real for this dataset, but their size is partly a product of the
+- E6: if the A − C and B − C gaps appear on the test period, their size would be partly a product of the
   labelling rule, so they must not be read as a general GNN-evaluation effect without the Elliptic
   replication.
 - EXP-130 (HR1): the lift of rings built through billing addresses partly restates the rule. Device
   and card links are not in the rule.
-- E7: affects both methods equally (both see the same entities), so the comparison itself is fair.
+- E7: does NOT affect both methods equally (corrected after the pre-final review, D258). The
+  XGBoost comparator (tabular_graph) keeps the setting-C graph fraud-rate features, which read
+  labels known by t - 30 days, including labels the rule propagates through email and address;
+  GraphSAGE reads no label at all (D249 section 2). H7a therefore compares a label-free GNN with
+  features that include delayed labels. A descriptive comparator arm without the graph
+  fraud-rate features (D258) separates the two.
 
 The uid reconstruction (card1 + addr1 + D1-derived day) also relies on the billing address, so the
 rule touches the customer view too (stated limitation, D18).
