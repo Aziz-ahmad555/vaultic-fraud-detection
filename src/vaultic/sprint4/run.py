@@ -550,7 +550,11 @@ def e130_final(cfg: dict, run_dir, head: str) -> dict:
            f"{family['HR1']['p_holm']:.4f}; HR2 p {family['HR2']['p_value']:.4f} -> "
            f"{family['HR2']['p_holm']:.4f}", "",
            f"Lift at L = 0 (descriptive): {lift0['lift']:.3f} [{lift0['ci_low']:.3f}, "
-           f"{lift0['ci_high']:.3f}]", "", "## D250 (3) labelling-rule count (descriptive)", "",
+           f"{lift0['ci_high']:.3f}] (no flagged test rows gives nan; "
+           f"{lift0['flagged_rows']} flagged)", "", "## D250 (3) labelling-rule count (descriptive)", "",
+           "The data holds email DOMAINS, not addresses, and addresses are billing regions (D251), "
+           "so common domains and regions link most rows: read the fraud-legit difference, not "
+           "the level.", "",
            "| link | share of test frauds | share of test legit |", "|---|---|---|"]  # fmt: skip
     md += [f"| {k} | {v['test_frauds']:.3f} | {v['test_legit']:.3f} |" for k, v in count.items()]
     _write("exp130_final", out, md)
