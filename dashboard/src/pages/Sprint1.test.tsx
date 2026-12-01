@@ -2,7 +2,8 @@
  * D220 (sprint 1): in http mode the Model lab shows the stage-2 ablation ladder with its source,
  * the Drift monitor shows the EXP-310 simulation labelled as such, Cases say feature reasons are
  * not stored and offer the Test Lab's live reasons, the what-if and the simulator are labelled
- * illustrative, and the fraud network says ring detection is not yet built.
+ * illustrative. (The fraud network's ring panel replaced the 'not yet built' note in Sprint 4:
+ * Sprint4.test.tsx.)
  */
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
@@ -47,7 +48,6 @@ const { Lab } = await import("./Lab");
 const { Drift } = await import("./Drift");
 const { Case, WHATIF_LABEL } = await import("./Case");
 const { Simulator, SIM_LABEL } = await import("./Simulator");
-const { Network, RINGS_NOT_BUILT } = await import("./Network");
 const { LiveReasons, NOT_STORED } = await import("../components/LiveReasons");
 
 function at(path: string, route: string, page: ReactNode) {
@@ -96,12 +96,6 @@ describe("sprint 1 (D220), http mode", () => {
     at("/simulate", "/simulate", <Simulator />);
     expect(screen.getByTestId("sim-label")).toHaveTextContent(SIM_LABEL);
     expect(screen.getByRole("link", { name: "Open the Test Lab" })).toHaveAttribute("href", "/testlab");
-  });
-
-  it("Fraud network: 'ring detection: not yet built' instead of an empty rings panel", async () => {
-    at("/network", "/network", <Network />);
-    expect(await screen.findByTestId("rings-not-built")).toHaveTextContent(RINGS_NOT_BUILT);
-    expect(screen.queryByText(/Showing rings/)).toBeNull();
   });
 });
 

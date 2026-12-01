@@ -1,0 +1,201 @@
+{
+ "experiment": "EXP-130-final",
+ "git_commit": "5cc70a8b777ddcaa34dc556e5df804b1549b2e08",
+ "test_rows": 92427,
+ "test_fraud_rate": 0.03476256937907754,
+ "holm_family_F_R": {
+  "HR1": {
+   "p_value": 0.575,
+   "p_holm": 0.92
+  },
+  "HR2": {
+   "p_value": 0.46,
+   "p_holm": 0.92
+  }
+ },
+ "hr1": {
+  "primary": {
+   "transactions": {
+    "lift": 0.9279539772898407,
+    "ci_low": 0.0,
+    "ci_high": 2.211541547923039,
+    "p_one_sided": 0.575,
+    "flagged_rows": 93,
+    "flagged_frauds": 3,
+    "resamples_without_flagged": 0
+   },
+   "uid_cluster": {
+    "lift": 0.9279539772898407,
+    "ci_low": 0.0,
+    "ci_high": 3.181023743638436,
+    "p_one_sided": 0.604,
+    "flagged_rows": 93,
+    "flagged_frauds": 3,
+    "resamples_without_flagged": 0
+   }
+  },
+  "device": {
+   "transactions": {
+    "lift": 4.330179607054089,
+    "ci_low": 3.7365925052037468,
+    "ci_high": 4.8741594239265496,
+    "p_one_sided": 0.0,
+    "flagged_rows": 1136,
+    "flagged_frauds": 171,
+    "resamples_without_flagged": 0
+   },
+   "uid_cluster": {
+    "lift": 4.330179607054089,
+    "ci_low": 2.976689933757276,
+    "ci_high": 5.906122232398893,
+    "p_one_sided": 0.0,
+    "flagged_rows": 1136,
+    "flagged_frauds": 171,
+    "resamples_without_flagged": 0
+   }
+  },
+  "card_device": {
+   "transactions": {
+    "lift": 0.9279539772898407,
+    "ci_low": 0.0,
+    "ci_high": 2.211541547923039,
+    "p_one_sided": 0.575,
+    "flagged_rows": 93,
+    "flagged_frauds": 3,
+    "resamples_without_flagged": 0
+   },
+   "uid_cluster": {
+    "lift": 0.9279539772898407,
+    "ci_low": 0.0,
+    "ci_high": 3.181023743638436,
+    "p_one_sided": 0.604,
+    "flagged_rows": 93,
+    "flagged_frauds": 3,
+    "resamples_without_flagged": 0
+   }
+  }
+ },
+ "hr2": {
+  "primary": {
+   "diff": 0.0004054626398883876,
+   "ci_low": -0.0007124938859993629,
+   "ci_high": 0.0016521553158284823,
+   "p_value": 0.46,
+   "relative_diff": 0.0006243761826892715,
+   "b5_rings_pr_auc": {
+    "mean": 0.6497938460051953,
+    "std": 0.0017544858098278516,
+    "per_seed": [
+     0.6487137770549878,
+     0.6487384483881424,
+     0.6528619253331909,
+     0.6480502974446721,
+     0.6506047818049828
+    ],
+    "ci_low": 0.6338412121015661,
+    "ci_high": 0.6661205445403758
+   }
+  },
+  "device": {
+   "diff": -0.0005587395428356956,
+   "ci_low": -0.0017450853691654167,
+   "ci_high": 0.0005198616483954387,
+   "p_value": 0.322,
+   "relative_diff": -0.0008604088972767815,
+   "b5_rings_pr_auc": {
+    "mean": 0.6488296438224712,
+    "std": 0.0026454772636789847,
+    "per_seed": [
+     0.6472216260329259,
+     0.6465645594734579,
+     0.6524019634301106,
+     0.6462902656741152,
+     0.6516698045017463
+    ],
+    "ci_low": 0.6330509614321593,
+    "ci_high": 0.6651888173740784
+   }
+  },
+  "card_device": {
+   "diff": 0.0010123435142241899,
+   "ci_low": -0.000153940406643846,
+   "ci_high": 0.0022053709493294964,
+   "p_value": 0.088,
+   "relative_diff": 0.001558918422559318,
+   "b5_rings_pr_auc": {
+    "mean": 0.6504007268795311,
+    "std": 0.0027996869000824483,
+    "per_seed": [
+     0.6490408309709821,
+     0.6480368687652265,
+     0.6529156840736332,
+     0.6474909762467655,
+     0.6545192743410482
+    ],
+    "ci_low": 0.6343129790941886,
+    "ci_high": 0.6669525048706703
+   }
+  }
+ },
+ "descriptive": {
+  "primary": {
+   "hub_threshold": 212.46999999999935,
+   "ring_recall": 0.0009337068160597573,
+   "share_test_rows_in_a_ring": 0.18060739827106798,
+   "rings_per_test_day_median": 1737.5,
+   "ring_uids_quantiles_test": {
+    "0.5": 5.0,
+    "0.9": 20.0,
+    "0.99": 52.0,
+    "1.0": 3497.0
+   }
+  },
+  "device": {
+   "hub_threshold": 212.46999999999935,
+   "ring_recall": 0.05322128851540616,
+   "share_test_rows_in_a_ring": 0.014768411827712682,
+   "rings_per_test_day_median": 51.0,
+   "ring_uids_quantiles_test": {
+    "0.5": 4.0,
+    "0.9": 8.0,
+    "0.99": 1173.98,
+    "1.0": 1261.0
+   }
+  },
+  "card_device": {
+   "hub_threshold": 212.46999999999935,
+   "ring_recall": 0.0009337068160597573,
+   "share_test_rows_in_a_ring": 0.180445108031203,
+   "rings_per_test_day_median": 1744.5,
+   "ring_uids_quantiles_test": {
+    "0.5": 5.0,
+    "0.9": 20.0,
+    "0.99": 51.0,
+    "1.0": 3446.0
+   }
+  }
+ },
+ "lift_primary_at_L0": {
+  "lift": 5.3937324929971995,
+  "ci_low": 0.0,
+  "ci_high": 12.298768895640086,
+  "p_one_sided": 0.045,
+  "flagged_rows": 16,
+  "flagged_frauds": 3,
+  "resamples_without_flagged": 0
+ },
+ "labelling_rule_count_D250": {
+  "email_pair": {
+   "test_frauds": 0.8920012449424214,
+   "test_legit": 0.8326832111551998
+  },
+  "address": {
+   "test_frauds": 0.5885465297230004,
+   "test_legit": 0.905821956195216
+  },
+  "either": {
+   "test_frauds": 0.9950202303143479,
+   "test_legit": 0.9972201672383258
+  }
+ }
+}

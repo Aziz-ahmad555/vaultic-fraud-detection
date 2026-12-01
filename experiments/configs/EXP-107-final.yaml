@@ -1,0 +1,20 @@
+# E7 final run (D249 section 2, D254, D255, D258). Run ONLY with
+#   python -m vaultic.sprint4.final --exp EXP-107-final
+# GraphSAGE trains in .venv-torch (sprint4/e7_gnn.py); the comparator in .venv.
+id: EXP-107-final
+status: frozen-final
+venv: .venv
+gnn_venv: .venv-torch
+question: "E7: GraphSAGE (setting C, label-free) vs XGBoost on tabular view + graph features"
+gnn: {hidden: 128, lr: 0.0010165558775187275, weight_decay: 1.1981845126013873e-05,
+      dropout: 0.1748127815197366, batch_size: 1024, max_epochs: 6, patience: 2,
+      fanout: [10, 5]}
+comparator: {config: EXP-107-xgb-tuned, features: tabular_graph}
+holm_family: [all_test_rows, graph_available_rows]
+primary: all_test_rows
+availability: "g_shared_nonhub > 0"
+descriptive_no_label_comparator:
+  drop_features: [g_fraud_rate_card, g_fraud_rate_email, g_fraud_rate_address,
+                  g_fraud_rate_device, g_twohop_fraud, g_comp_fraud_rate, g_comm_fraud_rate]
+seeds: [0, 1, 2, 3, 4]
+bootstrap: {n: 1000, seed: 0}

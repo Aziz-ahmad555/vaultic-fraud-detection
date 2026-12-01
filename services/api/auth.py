@@ -85,6 +85,10 @@ ROUTE_ROLES: dict[tuple[str, str], str] = {
     ("GET", "/api/copilot/facts"): "analyst",
     ("POST", "/api/copilot/ask"): "analyst",
     ("POST", "/api/copilot/summary"): "analyst",
+    # Sprint 4 final-run results (step 7, services/api/sprint4.py)
+    ("GET", "/api/rings"): "analyst",
+    ("GET", "/api/sprint4/results"): "analyst",
+    ("GET", "/api/sprint4/transactions/{tid}"): "analyst",
 }
 
 

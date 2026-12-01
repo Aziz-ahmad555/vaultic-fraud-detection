@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api, DATA_SOURCE } from "../api";
 import { HeatMap, Legend, Lines } from "../components/Charts";
+import { Sprint4Lab } from "../components/Sprint4Lab";
 import { ErrorState, Loading } from "../components/States";
 import { fmtMoney, fmtPct } from "../lib/format";
 import { useData } from "../lib/useData";
@@ -18,6 +19,8 @@ const NUMBERS = DATA_SOURCE === "http" ? "final run, test period" : "mock number
 
 export function Lab() {
   const lab = useData(() => api.lab(), []);
+  // Sprint 4 final-run tables (real-data backend only)
+  const s4 = useData(() => (api.sprint4Results ? api.sprint4Results() : Promise.resolve(null)), []);
   const [picked, setPicked] = useState<string[]>(["B5", "MVAF"]);
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length >= 4 ? p : [...p, id]));
 
@@ -154,6 +157,8 @@ export function Lab() {
           </div>
         </section>
       </div>
+      {s4.data && <Sprint4Lab results={s4.data} />}
+      {s4.error && <ErrorState what="the Sprint 4 results" error={s4.error} onRetry={s4.reload} />}
       <section className="pane">
         <div className="pane-head">
           <h2>Cost sensitivity <span className="muted small">{NUMBERS}</span></h2>

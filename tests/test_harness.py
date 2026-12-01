@@ -384,3 +384,20 @@ def test_harness_refuses_frozen_final_configs(tmp_path):
     path.write_text("id: EXP-X\nstatus: frozen-final\nquestion: q\n")
     with pytest.raises(ValueError, match="frozen final"):
         load_config(path)
+
+
+def test_tabular_graph_is_the_tabular_view_plus_graph_features(monkeypatch):
+    """D254: the E7 comparator = tabular view (no label-derived base features) + graph file."""
+    from vaultic.features import sets
+    from vaultic.views.definitions import LABEL_DERIVED
+
+    monkeypatch.setattr("vaultic.features.vreduce.load_kept", lambda: [])
+    df, base = _data(50)
+    for c in LABEL_DERIVED:
+        base[c] = np.arange(50.0)
+    graph = pd.DataFrame({"TransactionID": base["TransactionID"], "g_deg_tx_card": np.ones(50)})
+    X = sets.design_matrix(df, sets.attach_features(base, graph, "graph"), "tabular_graph")
+    tab = sets.design_matrix(df, base, "tabular_view")
+    assert list(X.columns) == [*tab.columns, "g_deg_tx_card"]
+    assert not set(LABEL_DERIVED) & set(X.columns)
+    assert "tabular_graph" in sets.NEEDS_BASE

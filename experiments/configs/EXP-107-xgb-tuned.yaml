@@ -1,0 +1,26 @@
+id: EXP-107-xgb-tuned
+question: 'E7-xgb tuned (Optuna, 10 trials per weighting arm, validation only; winning
+  arm: scale_pos_weight)'
+model:
+  name: xgboost
+  params:
+    max_depth: 10
+    learning_rate: 0.056493
+    min_child_weight: 22.136915
+    subsample: 0.764447
+    colsample_bytree: 0.697631
+    reg_lambda: 5.03949
+    reg_alpha: 0.001924
+    gamma: 0.435646
+    n_estimators: 1675
+    scale_pos_weight: 27.393288
+features: tabular_graph
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+bootstrap:
+  n: 1000
+  seed: 0

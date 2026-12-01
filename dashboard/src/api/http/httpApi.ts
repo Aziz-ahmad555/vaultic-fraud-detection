@@ -22,10 +22,13 @@ import type {
   Lab,
   Network,
   PolicyQueue,
+  RingsAsOf,
   Role,
   ScoreInput,
   ScoreResult,
   SourceInfo,
+  Sprint4Case,
+  Sprint4Results,
   Thresholds,
   Transaction,
   WhatIf,
@@ -124,5 +127,8 @@ export function createHttpApi(baseUrl = "http://127.0.0.1:8000", fetchImpl: Fetc
       const params = new URLSearchParams(Object.entries(whatIfParams(cost)).map(([k, v]) => [k, String(v)]));
       return request<WhatIf>(`/api/whatif${cost ? `?${params}` : ""}`);
     },
+    ringsAsOf: (asOf, variant) => request<RingsAsOf>(`/api/rings?${new URLSearchParams({ time: String(asOf.time), L: String(asOf.labelDelayDays), ...(variant ? { variant } : {}) })}`),
+    sprint4Results: () => request<Sprint4Results>("/api/sprint4/results"),
+    sprint4Case: (id) => request<Sprint4Case>(`/api/sprint4/transactions/${id}`),
   };
 }

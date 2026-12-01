@@ -371,6 +371,92 @@ export interface SourceInfo {
   whatIfAvailable: boolean;
 }
 
+/** Sprint 4 (D249 section 5): rings of the as-of day from the EXP-130-final rule. */
+export interface RingDetail {
+  id: number;
+  customers: number;
+  entities: number;
+  knownLabels: number;
+  knownFrauds: number;
+  fraudShare: number | null;
+  density: number | null;
+  growth: number | null;
+  score: number | null;
+  flagged: boolean;
+  members: string[];
+  membersTotal: number;
+}
+export interface RingsAsOf {
+  day: number;
+  variant: string;
+  variants: string[];
+  primaryVariant: string;
+  labelDelayDays: number;
+  delayNote: string | null;
+  flagThreshold: number;
+  ringsToday: number;
+  flaggedToday: number;
+  source: string;
+  rings: RingDetail[];
+}
+/** Sprint 4: a test transaction's ring features (EXP-130-final) and GraphSAGE challenger score (EXP-107-final). */
+export interface Sprint4Case {
+  transaction: number;
+  gnnScore: number | null;
+  gnnLabel: string;
+  gnnSource: string;
+  rings: Record<string, { inRing: boolean; flagged: boolean; score: number | null; customers: number | null }>;
+  ringSource: string;
+  primaryVariant: string;
+}
+export interface Interval {
+  mean: number;
+  ci_low: number;
+  ci_high: number;
+}
+export interface PairedDiff {
+  diff: number;
+  ci_low: number;
+  ci_high: number;
+  p_value: number;
+  p_holm?: number;
+}
+export interface Lift {
+  lift: number | null;
+  ci_low: number | null;
+  ci_high: number | null;
+  p_one_sided: number;
+  flagged_rows: number;
+  flagged_frauds: number;
+}
+/** The committed Sprint 4 final-run tables (research/tables/sprint4/*.json), unchanged. */
+export interface Sprint4Results {
+  e6: {
+    experiment: string;
+    arms: Record<string, { pr_auc: Interval }>;
+    holm_family_F_E6: Record<string, PairedDiff>;
+    entity_sets_D250: Record<string, Record<string, PairedDiff>>;
+    b5_reference: Interval;
+    delay_sweep: Record<string, Interval & { L: number; setting: string }>;
+    note: string;
+  };
+  e7: {
+    experiment: string;
+    pr_auc: Record<string, Interval>;
+    holm_family_F_E7: Record<string, PairedDiff>;
+    descriptive: Record<string, PairedDiff>;
+    note: string;
+  };
+  rings: {
+    experiment: string;
+    test_rows: number;
+    test_fraud_rate: number;
+    holm_family_F_R: Record<string, { p_value: number; p_holm: number }>;
+    hr1: Record<string, { transactions: Lift; uid_cluster: Lift }>;
+    hr2: Record<string, PairedDiff & { b5_rings_pr_auc: Interval }>;
+  };
+}
+
 export interface Api {
   /** dataset clock range covered by the data */
   range(): Promise<{ first: number; last: number }>;
@@ -401,4 +487,10 @@ export interface Api {
   info?(): Promise<SourceInfo>;
   /** optional (real-data backend): what-if status for a cost setting (null = the evaluated system) */
   whatIf?(cost: CostModel | null): Promise<WhatIf>;
+  /** optional (real-data backend, Sprint 4): rings of the as-of day (EXP-130-final rule) */
+  ringsAsOf?(asOf: AsOf, variant?: string): Promise<RingsAsOf>;
+  /** optional (real-data backend, Sprint 4): the E6 / E7 / ring final-run tables */
+  sprint4Results?(): Promise<Sprint4Results>;
+  /** optional (real-data backend, Sprint 4): ring badge and GraphSAGE challenger score of a test transaction */
+  sprint4Case?(id: number): Promise<Sprint4Case>;
 }

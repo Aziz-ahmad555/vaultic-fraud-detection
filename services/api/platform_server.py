@@ -44,6 +44,7 @@ def _load(name: str, file: str):
 
 
 auth_api = _load("auth_api", "auth.py")
+sprint4_api = _load("sprint4_api", "sprint4.py")
 
 
 class _NoWildcardCORS:
@@ -179,6 +180,7 @@ def with_login(app, auth="env", announce=_to_stderr, cache="env", bundle_id: str
     with_records(app)
     add_health(app, link, auth)
     add_stream_decisions(app)
+    sprint4_api.add_sprint4(app)  # rings, Sprint 4 tables, challenger score (step 7)
     if link is not None:
         from vaultic.infra.cache import install_response_cache
 

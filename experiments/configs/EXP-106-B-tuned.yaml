@@ -1,0 +1,25 @@
+id: EXP-106-B-tuned
+question: 'E6-B tuned (Optuna, 25 trials per weighting arm, validation only; winning
+  arm: none)'
+model:
+  name: xgboost
+  params:
+    max_depth: 10
+    learning_rate: 0.039166
+    min_child_weight: 1.757212
+    subsample: 0.698677
+    colsample_bytree: 0.839574
+    reg_lambda: 0.012012
+    reg_alpha: 1.447301
+    gamma: 1.69192
+    n_estimators: 700
+features: b5_graph_B
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+bootstrap:
+  n: 1000
+  seed: 0

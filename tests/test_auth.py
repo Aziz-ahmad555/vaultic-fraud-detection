@@ -107,8 +107,8 @@ def test_every_api_route_has_exactly_one_role_rule_and_no_rule_is_stale(tmp_path
     routes = _all_api_routes(app)
     rules = set(_platform().auth_api.ROUTE_ROLES)
     # 5 auth + 20 demo backend + 1 label read (D240) + 1 health (D244) + 1 stream decisions (D246)
-    # + 8 Test Lab + 3 Attack Lab + 4 copilot
-    assert len(routes) == 43
+    # + 8 Test Lab + 3 Attack Lab + 4 copilot + 3 Sprint 4 (rings, results, challenger)
+    assert len(routes) == 46
     assert routes - rules == set(), "routes without a role rule"
     assert rules - routes == set(), "role rules for routes that do not exist"
     roles = _platform().auth_api.ROUTE_ROLES

@@ -193,6 +193,44 @@ def test_real_graph_features_truncation_and_label_flip(name, delay):
     pd.testing.assert_frame_equal(full[keep], again[keep], check_exact=True)
 
 
+@pytest.mark.parametrize("variant", ["primary", "device", "card_device"])
+@pytest.mark.parametrize("delay", [30, 1])
+@pytest.mark.parametrize("name", GRAPH_PARAMS)
+def test_real_ring_features_truncation_and_label_flip(name, delay, variant):
+    """Rings (D249 section 3, D250, D251): hub threshold and normaliser fitted once on the full
+    sample (training days only), as the experiment does; then truncation and future label flips
+    must leave every ring feature at or before t unchanged."""
+    from vaultic.features.rings import (
+        daily_rings,
+        fit_ring_hub_threshold,
+        fit_ring_normaliser,
+        ring_features,
+    )
+
+    df, uid = _graph_data(name)
+    splits = load_splits()
+    hub = fit_ring_hub_threshold(df, uid, splits)
+    if name == "real_days_1_75" and delay == 30 and variant == "primary":
+        rings, _ = daily_rings(df, uid, hub, variant, delay, 30)
+        assert (rings["known"] > 0).mean() > 0.1  # labels mature, so the flip test bites
+    norm = fit_ring_normaliser(df, uid, splits, hub, variant, delay, 30)
+    kw = dict(hub_threshold=hub, normaliser=norm, variant=variant, label_delay_days=delay,
+              window_days=30, flag_threshold=0.5)  # fmt: skip
+    full = ring_features(df, uid, **kw)
+    if variant == "primary":
+        assert full["r_in_ring"].mean() > 0  # rings exist, so the test exercises them
+    for q in (0.5, 0.85):
+        t, keep = _cut(df, q)
+        cut = ring_features(df[keep], uid[keep], **kw)
+        pd.testing.assert_frame_equal(full[keep], cut, check_exact=True)
+    t, keep = _cut(df, 0.7)
+    flipped = df.copy()
+    unknown = (df["TransactionDT"] > t - delay * SECONDS_PER_DAY).to_numpy()
+    flipped.loc[unknown, "isFraud"] = 1 - flipped.loc[unknown, "isFraud"]
+    again = ring_features(flipped, uid, **kw)
+    pd.testing.assert_frame_equal(full[keep], again[keep], check_exact=True)
+
+
 @pytest.mark.parametrize("name", GRAPH_PARAMS)
 def test_real_sequences_truncation_and_future_changes(name):
     from vaultic.features.categories import CategoryEncoder
