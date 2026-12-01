@@ -3,7 +3,7 @@
 id: EXP-113
 roadmap: E13
 scope: SHOULD
-status: planned
+status: planned  # pre-registered D260 (research/preregistration_sprint5.md)
 needs:
   - "drift module (src/vaultic/drift): PSI, KS + Holm, ADWIN, Page-Hinkley, label-delay simulator"
   - "drift injection with a known start date"
@@ -19,6 +19,6 @@ drifts:
     a: "shift fraud amounts in one ProductCD"
     b: "move fraud to a new email domain"
     c: "make fraud mimic legitimate velocity"
-report: [detection_delay_days, false_alarms_per_6_months, missed_drifts]
+report: [detection_delay_days, false_alarms_per_observed_day, missed_drifts]
 seeds: [0, 1, 2, 3, 4]
 bootstrap: {n: 1000, seed: 0}
