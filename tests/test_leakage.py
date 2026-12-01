@@ -281,3 +281,83 @@ def test_real_behavioral_features_truncation_and_future_changes(name):
     changed.loc[future, "P_emaildomain"] = np.nan
     again = build_behavioral(changed, uid)
     pd.testing.assert_frame_equal(full[keep], again[keep], check_exact=True)
+
+
+# ---- Sprint 5 (D260, D262): TabFormer, synthetic credit-card transactions (IBM, Altman 2021) --
+
+TABFORMER_PATH = INTERIM_DIR / "tabformer" / "subsample.parquet"
+
+
+@functools.cache
+def _tabformer_data():
+    """Whole users (User % 25 == 0) from day 8000 on (2011-11): small, labels mature."""
+    df = pd.read_parquet(TABFORMER_PATH)
+    keep = ((df["User"] % 25 == 0) & (df["day"] >= 8000)).to_numpy()
+    return df[keep].reset_index(drop=True)
+
+
+tabformer_only = pytest.mark.skipif(not TABFORMER_PATH.exists(), reason="TabFormer not built")
+
+
+@tabformer_only
+@pytest.mark.parametrize("entity_set", ["primary", "card"])
+@pytest.mark.parametrize("delay", [30, 1])
+def test_tabformer_graph_c_truncation_and_label_flip(delay, entity_set):
+    from vaultic.sprint5 import features as f5
+
+    df = _tabformer_data()
+    types = f5.ENTITY_SETS[entity_set]
+    t40, train = _cut(df, 0.4)
+    hubs = f5.fit_hub_thresholds(df, train, types, t40) if entity_set == "primary" else None
+    kw = dict(delay_days=delay, window_days=30, hub_thresholds=hubs)
+    full = f5.graph_features(df, "C", types, **kw)
+    assert full["g_fraud_rate_card"].notna().mean() > 0.5  # labels actually mature
+    if hubs is not None:
+        assert (full["g_shared_nonhub"].fillna(0) > 0).mean() > 0.05
+    for q in (0.5, 0.85):
+        _, keep = _cut(df, q)
+        cut = f5.graph_features(df[keep], "C", types, **kw)
+        pd.testing.assert_frame_equal(full[keep].reset_index(drop=True), cut, check_exact=True)
+    t, keep = _cut(df, 0.7)
+    flipped = df.copy()
+    unknown = (df["TransactionDT"] > t - delay * SECONDS_PER_DAY).to_numpy()
+    flipped.loc[unknown, "isFraud"] = 1 - flipped.loc[unknown, "isFraud"]
+    again = f5.graph_features(flipped, "C", types, **kw)
+    pd.testing.assert_frame_equal(full[keep], again[keep], check_exact=True)
+
+
+@tabformer_only
+def test_tabformer_graph_b_sees_no_unmatured_label():
+    """Setting B uses future edges by design, but never a label unknown at t - L."""
+    from vaultic.sprint5 import features as f5
+
+    df = _tabformer_data()
+    full = f5.graph_features(df, "B", f5.ENTITY_SETS["primary"], 30)
+    t, keep = _cut(df, 0.7)
+    flipped = df.copy()
+    unknown = (df["TransactionDT"] > t - 30 * SECONDS_PER_DAY).to_numpy()
+    flipped.loc[unknown, "isFraud"] = 1 - flipped.loc[unknown, "isFraud"]
+    again = f5.graph_features(flipped, "B", f5.ENTITY_SETS["primary"], 30)
+    pd.testing.assert_frame_equal(full[keep], again[keep], check_exact=True)
+
+
+@tabformer_only
+def test_tabformer_t5_truncation_and_future_changes():
+    from vaultic.sprint5 import features as f5
+
+    df = _tabformer_data()
+    _, train = _cut(df, 0.4)
+    full = f5.t5_features(df, train)
+    for q in (0.5, 0.85):
+        _, keep = _cut(df, q)
+        cut = f5.t5_features(df[keep], train[keep])
+        pd.testing.assert_frame_equal(full[keep].reset_index(drop=True), cut, check_exact=True)
+    t, keep = _cut(df, 0.7)
+    changed = df.copy()
+    future = ~keep
+    changed.loc[future, "isFraud"] = 1 - changed.loc[future, "isFraud"]
+    changed.loc[future, "TransactionAmt"] = changed.loc[future, "TransactionAmt"] * 7 + 1
+    changed["merchant"] = changed["merchant"].astype(object)
+    changed.loc[future, "merchant"] = "never-seen"
+    again = f5.t5_features(changed, train)
+    pd.testing.assert_frame_equal(full[keep], again[keep], check_exact=True)
