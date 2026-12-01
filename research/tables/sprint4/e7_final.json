@@ -1,0 +1,146 @@
+{
+ "experiment": "EXP-107-final",
+ "git_commit": "3c47df926f41d2ce050a8dc2b81db638177bfffd",
+ "test_rows": 92427,
+ "available_rows": 42511,
+ "pr_auc": {
+  "gnn": {
+   "mean": 0.42299838238735193,
+   "ci_low": 0.4063685556196729,
+   "ci_high": 0.4407955458706452
+  },
+  "xgb": {
+   "mean": 0.5510374725905262,
+   "std": 0.0015841610689869051,
+   "per_seed": [
+    0.552741236191495,
+    0.5490860229026101,
+    0.5530498834443265,
+    0.5498160372251699,
+    0.5504941831890295
+   ],
+   "ci_low": 0.5343458102811903,
+   "ci_high": 0.5685860243324853
+  },
+  "xgb_no_label": {
+   "mean": 0.5385889634931903,
+   "std": 0.0047733562776186905,
+   "per_seed": [
+    0.5415304802237189,
+    0.5365733425770531,
+    0.5302153341021527,
+    0.5410171903780177,
+    0.543608470185009
+   ],
+   "ci_low": 0.5208546783607642,
+   "ci_high": 0.5549789220738376
+  },
+  "gnn_available": {
+   "mean": 0.5154153159625984,
+   "ci_low": 0.4912376874268089,
+   "ci_high": 0.5389238349859186
+  },
+  "xgb_available": {
+   "mean": 0.6244366501643376,
+   "ci_low": 0.6009480293247442,
+   "ci_high": 0.6473033291799646
+  }
+ },
+ "holm_family_F_E7": {
+  "all_test_rows": {
+   "diff": -0.12803909020317422,
+   "ci_low": -0.14111853097233584,
+   "ci_high": -0.11517565160402177,
+   "p_value": 0.0,
+   "relative_diff": -0.23236004187018255,
+   "p_holm": 0.0
+  },
+  "graph_available_rows": {
+   "diff": -0.1090213342017392,
+   "ci_low": -0.1259918740525476,
+   "ci_high": -0.0915346547961096,
+   "p_value": 0.0,
+   "relative_diff": -0.17459150447534952,
+   "p_holm": 0.0
+  }
+ },
+ "descriptive": {
+  "gnn_minus_xgb_no_label": {
+   "diff": -0.11559058110583836,
+   "ci_low": -0.12766899011747365,
+   "ci_high": -0.10295222059565366,
+   "p_value": 0.0,
+   "relative_diff": -0.21461743359191549
+  },
+  "xgb_minus_xgb_no_label": {
+   "diff": 0.012448509097335858,
+   "ci_low": 0.008786043738680416,
+   "ci_high": 0.016515241247261944,
+   "p_value": 0.0,
+   "relative_diff": 0.023113190096947192
+  }
+ },
+ "gnn_training": {
+  "params": {
+   "hidden": 128,
+   "lr": 0.0010165558775187275,
+   "weight_decay": 1.1981845126013873e-05,
+   "dropout": 0.1748127815197366,
+   "batch_size": 1024,
+   "max_epochs": 6,
+   "patience": 2,
+   "fanout": [
+    10,
+    5
+   ]
+  },
+  "train_rows": 414542,
+  "validation_rows": 60602,
+  "test_rows": 92427,
+  "features": 389,
+  "seeds": {
+   "0": {
+    "best_val_pr_auc": 0.4147987648415369,
+    "epochs": 6,
+    "best_epoch": 5,
+    "minutes": 16.3
+   },
+   "1": {
+    "best_val_pr_auc": 0.4210528225775611,
+    "epochs": 6,
+    "best_epoch": 5,
+    "minutes": 16.4
+   },
+   "2": {
+    "best_val_pr_auc": 0.409886373513516,
+    "epochs": 6,
+    "best_epoch": 4,
+    "minutes": 16.3
+   },
+   "3": {
+    "best_val_pr_auc": 0.402935434242118,
+    "epochs": 6,
+    "best_epoch": 4,
+    "minutes": 33.7
+   },
+   "4": {
+    "best_val_pr_auc": 0.39144471935510017,
+    "epochs": 4,
+    "best_epoch": 1,
+    "minutes": 22.7
+   }
+  }
+ },
+ "xgb_secondary": {
+  "pr_auc": 0.5510374725905262,
+  "roc_auc": 0.898633029107803,
+  "recall_at_1pct_fpr": 0.47980080921257395,
+  "recall_at_5pct_fpr": 0.6451291627762216,
+  "precision_at_500": 0.9364000000000001,
+  "brier": 0.021894655496245353,
+  "ece": 0.013222511607429294,
+  "f1_at_val_threshold": 0.5441222316816571,
+  "cost_at_val_threshold": 260291.98059999998
+ },
+ "note": "GraphSAGE reads no label; the comparator's setting-C graph features include delayed-label columns (review S2). xgb_no_label drops those columns with the same hyperparameters (descriptive, no tuning)."
+}
