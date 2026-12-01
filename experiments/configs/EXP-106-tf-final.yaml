@@ -3,7 +3,7 @@
 #   python -m vaultic.sprint5.final --exp EXP-106-tf-final
 # Hyperparameters come from the validation tuning (EXP-106-tf-{A,B,C,T5}-tuned).
 id: EXP-106-tf-final
-status: planned
+status: frozen-final
 venv: .venv
 question: "E6 on TabFormer: graph leakage settings A / B / C on the test period (H3a-c-tf, Holm F-E6-tf)"
 settings:

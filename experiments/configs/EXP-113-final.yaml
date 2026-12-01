@@ -2,7 +2,7 @@
 # (anonymized e-commerce transactions released by Vesta for the IEEE-CIS competition). Run ONLY
 # with  python -m vaultic.sprint5.final --exp EXP-113-final
 id: EXP-113-final
-status: planned
+status: frozen-final
 venv: .venv
 question: "E13: do label-free detectors flag injected drift earlier than label-based ones under label delay? (H4)"
 champion: EXP-009                 # B5, refitted per seed on days 1-120; parity with the stored run first
