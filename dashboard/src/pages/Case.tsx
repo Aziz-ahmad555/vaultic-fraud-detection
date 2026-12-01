@@ -4,6 +4,7 @@ import { api, DATA_SOURCE } from "../api";
 import type { Feedback, ScoreInput, ScoreResult, Transaction } from "../api/types";
 import { ACTION_LABEL, VIEWS, VIEW_LABEL } from "../api/types";
 import { DecisionBadge, LockIcon, RiskCell, WhatIfReportNote, labelText, setText } from "../components/Badges";
+import { GraphChallenger, RingBadge } from "../components/Sprint4Case";
 import { Braid } from "../components/Braid";
 import { CopilotPanel } from "../components/CopilotPanel";
 import { KeyFacts } from "../components/KeyFacts";
@@ -244,6 +245,8 @@ export function Case() {
   const t = tx.data;
   const history = useData(() => (t ? api.customerHistory(t.entities.uid, asOf) : Promise.resolve([])), [t?.entities.uid, asOfKey(asOf)]);
   const net = useData(() => (t ? api.network(asOf, `uid:${t.entities.uid}`) : Promise.resolve(null)), [t?.entities.uid, asOfKey(asOf)]);
+  // Sprint 4: ring features and the GraphSAGE challenger (real-data backend only)
+  const s4 = useData(() => (t && api.sprint4Case ? api.sprint4Case(t.row.TransactionID) : Promise.resolve(null)), [t?.row.TransactionID]);
   const [cfText, setCfText] = useState<string | null>(null);
   const [mine, setMine] = useState<Feedback | null>(null);
 
@@ -327,6 +330,7 @@ export function Case() {
               <div className="case-title">
                 <h1>Case {t.row.TransactionID}</h1>
                 <DecisionBadge action={t.decision.action} whatIf={t.decision.whatIf} />
+                <RingBadge data={s4.data} />
               </div>
               <div className="case-key">
                 <span className="case-amount num">{fmtMoney2(t.amount)}</span>
@@ -449,6 +453,12 @@ export function Case() {
                 })}
               </ul>
             </div>
+            {api.sprint4Case && (
+              <div className="section">
+                <h2>Graph challenger and rings</h2>
+                <GraphChallenger data={s4.data} error={s4.error} />
+              </div>
+            )}
           </>
         )}
       </aside>
