@@ -230,7 +230,7 @@ def _markdown(out: dict, run_dir) -> list[str]:
     g = out["generalisation_rule_D260"]
     md += ["", f"Generalisation rule (D260): H3b-tf supported = {g['H3b_tf_supported']}; "
            f"A - B = {g['A_minus_B']:+.4f}, B - C = {g['B_minus_C']:+.4f}; "
-           f"**generalises = {g['generalises']}**", "",
+           f"**generalisation rule met: {g['generalises']}**", "",
            "## Entity sets (descriptive)", "", "| entity set | gap | diff [95% CI] |", "|---|---|---|"]  # fmt: skip
     md += [f"| {es} | {k} | {_fmt(r)} |" for es, gg in out["entity_sets_descriptive"].items()
            for k, r in gg.items()]  # fmt: skip

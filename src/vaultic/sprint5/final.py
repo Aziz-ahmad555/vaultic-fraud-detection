@@ -101,7 +101,11 @@ def data_files() -> list[Path]:
     feats = DATA_DIR / "features" / "tabformer"
     return [tf_dir / "subsample.parquet", tf_dir / "subsample.json",
             *sorted(feats.glob("*.parquet")), MERGED_PATH, UID_PATH, features_path("uid"),
-            s4.B5_RUN / "predictions.parquet", s4.B5_RUN / "metrics.json"]  # fmt: skip
+            s4.B5_RUN / "predictions.parquet", s4.B5_RUN / "metrics.json",
+            # E13's descriptive MVAF disagreement (review S3)
+            DATA_DIR / "interim" / "view_table_d95.parquet",
+            DATA_DIR / "interim" / "demo_final_bundle.parquet",
+            DATA_DIR / "interim" / "demo_final_bundle.parquet.TEST_DATA.json"]  # fmt: skip
 
 
 def library_section() -> str:
@@ -158,6 +162,10 @@ def start(exp: str, cfg: dict, rerun_reason: str | None) -> tuple[Path, str]:
     check_settings(exp, cfg)
     require_order(exp)
     check_package_location()
+    if exp == "EXP-113-final":  # metadata only, before FINAL-STARTED (review B1)
+        from vaultic.sprint5.e13 import check_mvaf_inputs
+
+        check_mvaf_inputs()
     if not FROZEN.exists() or check_freeze(FROZEN):
         raise RuntimeError(f"{FROZEN} is missing or a frozen file changed: "
                            f"{check_freeze(FROZEN) if FROZEN.exists() else 'no record'}")  # fmt: skip

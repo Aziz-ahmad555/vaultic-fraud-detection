@@ -56,6 +56,38 @@ SCENARIOS = ("none", "amount_shift", "new_email_domain", "velocity_mimicry")
 PARITY_TOL = 1e-6
 
 
+def _main_runs() -> Path:
+    from vaultic.sprint4.final import MAIN_CHECKOUT
+
+    return MAIN_CHECKOUT / "experiments" / "runs"
+
+
+MAIN_RUNS = _main_runs()  # EXP-200-final lives in the main checkout's runs folder (review B1)
+
+
+def _bundle() -> Path:
+    from vaultic.paths import INTERIM_DIR
+
+    return INTERIM_DIR / "demo_final_bundle.parquet"
+
+
+BUNDLE = _bundle()
+
+
+def check_mvaf_inputs() -> str:
+    """Metadata only, no test rows (review B1): EXP-200-final is on record and the stored bundle's
+    test-data sidecar names that run. Called before FINAL-STARTED and again before reading."""
+    from vaultic.eval.posthoc_guard import SIDECAR, require_final_on_record
+
+    run = require_final_on_record(runs_dir=MAIN_RUNS)
+    side = BUNDLE.with_name(BUNDLE.name + SIDECAR)
+    if not BUNDLE.exists() or not side.exists():
+        raise RuntimeError(f"{BUNDLE} or its {SIDECAR} sidecar is missing")
+    if json.loads(side.read_text("utf-8")).get("final_run") != run.name:
+        raise RuntimeError(f"{BUNDLE.name} was not built from EXP-200-final run {run.name}")
+    return run.name
+
+
 # ---- data and models ------------------------------------------------------------------------
 
 
@@ -204,6 +236,19 @@ def label_based_alarms(time, y, p, threshold: float, delay: int, deploy_day: int
     }
 
 
+def label_timing(alarm_days, start: int, deploy: int, delay: int, last: int) -> dict:
+    """Descriptive (review S1, D265): with labels arriving at t + L, no label of a drifted row
+    exists before start + L, and no label at all before deploy + L. Scoring stays as D260; these
+    fields say which alarms could have been caused by the drift."""
+    caused_from = start + delay
+    return {
+        "first_day_a_drift_label_arrives": caused_from,
+        "first_day_any_label_arrives": deploy + delay,
+        "drift_label_inside_window": bool(caused_from <= last),
+        "alarms_on_or_after_drift_label": [a for a in alarm_days if caused_from <= a <= last],
+    }
+
+
 def score_alarms(alarm_days, start: int, first: int, last: int, injected: bool) -> dict:
     """Detection delay, false alarms per observed day, missed (D260 section 2.4)."""
     a = np.asarray(sorted(set(alarm_days)), dtype=float)
@@ -246,7 +291,7 @@ def h4(results: dict, delay: int = 30) -> dict:
 
 
 def mvaf_disagreement(first: int, last: int, ref_days, k: float, final: bool) -> dict:
-    """Descriptive (D260 section 2.2): the five-view MVAF disagreement on the real data (no
+    """Descriptive (D260 section 2.2): the five-view MVAF disagreement on the unmodified data (no
     injection). Reference days 91-120 come from the cross-fitted views of fold crossfit_2 (views
     fitted on days 1-90; the only stored per-view scores of those days); monitored days 128-150
     from the fixed fold (views fitted on days 1-120) and, in the final run only, days 151-182 from
@@ -263,7 +308,7 @@ def mvaf_disagreement(first: int, last: int, ref_days, k: float, final: bool) ->
     if final and last > 150:
         from vaultic.eval.posthoc_guard import open_test_data
 
-        path = open_test_data(INTERIM_DIR / "demo_final_bundle.parquet")
+        path = open_test_data(BUNDLE, runs_dir=MAIN_RUNS)
         b = pd.read_parquet(path, columns=["day", "disagreement"])
         parts.append(b[b["day"].between(151, last)])
     cur = pd.concat(parts)
@@ -288,6 +333,9 @@ def run(cfg: dict, final: bool, log, out_dir: Path, run_dir: Path | None, head: 
     params = yaml.safe_load((CONFIG_DIR / f"{cfg['champion']}.yaml").read_text("utf-8"))["model"][
         "params"
     ]
+    if final:
+        check_mvaf_inputs()
+    mvaf = mvaf_disagreement(first, last, ref_days, float(cfg["disagreement_k"]), final)
     df, uid, splits = load(last)  # dev: rows after day 150 are dropped before anything else
     base0 = base_features(df, uid, splits)
     y, time, day = df["isFraud"].to_numpy(), df["TransactionDT"].to_numpy(), df["day"].to_numpy()
@@ -330,7 +378,8 @@ def run(cfg: dict, final: bool, log, out_dir: Path, run_dir: Path | None, head: 
                 lb = label_based_alarms(time, y, p, threshold, int(L), deploy, last)
                 for det in LABEL_BASED:
                     row[f"{det}_L{L}"] = {**score_alarms(lb[det], start, first, last,
-                                                         scen != "none"), "alarm_days": lb[det]}  # fmt: skip
+                                                         scen != "none"), "alarm_days": lb[det],
+                                          **label_timing(lb[det], start, deploy, int(L), last)}  # fmt: skip
             results[scen].append(row)
             daily_out.append(lf["daily"].assign(seed=int(seed), scenario=scen))
             log(f"  {scen}: {len(changed)} rows changed; psi "
@@ -343,14 +392,15 @@ def run(cfg: dict, final: bool, log, out_dir: Path, run_dir: Path | None, head: 
                    "competition", "git_commit": head,
            "window": {"first_day": first, "last_day": last, "start_day": start},
            "parity": parity_rows, "results": results, "h4": h4(results),
-           "descriptive_mvaf_disagreement_none": mvaf_disagreement(
-               first, last, ref_days, float(cfg["disagreement_k"]), final),
+           "descriptive_mvaf_disagreement_none": mvaf,
            "summary": summarise(results, delays)}  # fmt: skip
     out_dir.mkdir(parents=True, exist_ok=True)
     name = "e13_final" if final else "e13_dev"
     (out_dir / f"{name}.json").write_text(json.dumps(out, indent=1, default=float), "utf-8")
     pd.concat(daily_out).to_csv(out_dir / f"{name}_daily.csv", index=False)
     (out_dir / f"{name}.md").write_text("\n".join(_markdown(out)) + "\n", "utf-8")
+    if run_dir is not None:  # a copy in the run folder (review note)
+        (run_dir / f"{name}.json").write_text(json.dumps(out, indent=1, default=float), "utf-8")
     log(f"{name} written to {out_dir}")
     return out
 

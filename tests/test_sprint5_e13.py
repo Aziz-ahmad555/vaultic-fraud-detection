@@ -67,3 +67,40 @@ def test_new_email_domain_keeps_every_existing_code(monkeypatch):
     assert (new[keep] == old[keep]).all()
     assert (new[rows] == len(df["P_emaildomain"].cat.categories)).all()  # the appended code
     assert ((df["day"].to_numpy()[rows] >= 6) & (df["isFraud"].to_numpy()[rows] == 1)).all()
+
+
+def test_label_timing_marks_drift_caused_alarms():
+    r = e13.label_timing([150, 186, 190, 200], start=155, deploy=121, delay=30, last=182)
+    assert r["first_day_a_drift_label_arrives"] == 185
+    assert r["first_day_any_label_arrives"] == 151
+    assert not r["drift_label_inside_window"] and r["alarms_on_or_after_drift_label"] == []
+    r0 = e13.label_timing([150, 156], start=155, deploy=121, delay=0, last=182)
+    assert r0["drift_label_inside_window"] and r0["alarms_on_or_after_drift_label"] == [156]
+
+
+def test_final_mode_reads_the_bundle_from_the_main_checkout_runs(monkeypatch, tmp_path):
+    """Review B1: the final-mode branch passes the main checkout's runs folder to the guard.
+    The guard and the bundle are replaced by stand-ins, so no test-period row is read."""
+    import vaultic.eval.posthoc_guard as guard
+
+    seen = {}
+    fake = tmp_path / "bundle.parquet"
+    pd.DataFrame({"day": [151, 152, 182], "disagreement": [0.1, 0.2, 0.3]}).to_parquet(fake)
+
+    def stand_in(path, **kw):
+        seen.update(kw, path=path)
+        return fake
+
+    monkeypatch.setattr(guard, "open_test_data", stand_in)
+    out = e13.mvaf_disagreement(128, 182, [91, 120], 3.0, final=True)
+    assert seen["runs_dir"] == e13.MAIN_RUNS and seen["path"] == e13.BUNDLE
+    assert any(r["day"] == 182 and not np.isnan(r["z"]) for r in out["daily_z"])
+
+
+def test_mvaf_inputs_on_record():
+    """Metadata only: EXP-200-final is on record in the main checkout and the bundle names it."""
+    import pytest
+
+    if not e13.BUNDLE.exists():
+        pytest.skip("bundle not on this machine")
+    assert e13.check_mvaf_inputs().startswith("2026")
