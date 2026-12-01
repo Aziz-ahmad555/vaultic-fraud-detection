@@ -1,0 +1,26 @@
+id: EXP-106-tf-A-tuned
+question: 'E6tf-A tuned (Optuna, 25 trials per weighting arm, validation only; winning
+  arm: scale_pos_weight)'
+model:
+  name: xgboost
+  params:
+    max_depth: 9
+    learning_rate: 0.08743
+    min_child_weight: 27.351435
+    subsample: 0.862885
+    colsample_bytree: 0.319343
+    reg_lambda: 0.251769
+    reg_alpha: 0.36583
+    gamma: 0.539513
+    n_estimators: 375
+    scale_pos_weight: 819.338558
+features: t5+graph-A
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+bootstrap:
+  n: 1000
+  seed: 0

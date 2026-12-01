@@ -1,0 +1,25 @@
+id: EXP-106-tf-T5-tuned
+question: 'E6tf-T5 tuned (Optuna, 25 trials per weighting arm, validation only; winning
+  arm: none)'
+model:
+  name: xgboost
+  params:
+    max_depth: 9
+    learning_rate: 0.022506
+    min_child_weight: 1.234647
+    subsample: 0.641132
+    colsample_bytree: 0.601465
+    reg_lambda: 0.002455
+    reg_alpha: 0.05642
+    gamma: 1.037992
+    n_estimators: 1125
+features: t5
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+bootstrap:
+  n: 1000
+  seed: 0

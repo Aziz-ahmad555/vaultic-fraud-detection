@@ -245,6 +245,38 @@ def h4(results: dict, delay: int = 30) -> dict:
     }
 
 
+def mvaf_disagreement(first: int, last: int, ref_days, k: float, final: bool) -> dict:
+    """Descriptive (D260 section 2.2): the five-view MVAF disagreement on the real data (no
+    injection). Reference days 91-120 come from the cross-fitted views of fold crossfit_2 (views
+    fitted on days 1-90; the only stored per-view scores of those days); monitored days 128-150
+    from the fixed fold (views fitted on days 1-120) and, in the final run only, days 151-182 from
+    EXP-200-final's stored bundle (read through the test-data guard, D144). The two model sets
+    differ, so a shift at day 128 can come from the views, not the data: descriptive only."""
+    from vaultic.drift.signals import DisagreementMonitor
+    from vaultic.paths import INTERIM_DIR
+
+    vt = pd.read_parquet(INTERIM_DIR / "view_table_d95.parquet",
+                         columns=["day", "fold", "disagreement"])  # fmt: skip
+    ref = vt[(vt["fold"] == "crossfit_2") & vt["day"].between(*ref_days)]
+    mon = vt[(vt["fold"] == "fixed") & vt["day"].between(first, min(last, 150))]
+    parts = [mon[["day", "disagreement"]]]
+    if final and last > 150:
+        from vaultic.eval.posthoc_guard import open_test_data
+
+        path = open_test_data(INTERIM_DIR / "demo_final_bundle.parquet")
+        b = pd.read_parquet(path, columns=["day", "disagreement"])
+        parts.append(b[b["day"].between(151, last)])
+    cur = pd.concat(parts)
+    m = DisagreementMonitor(k=k).fit(ref.groupby("day")["disagreement"].mean().to_numpy())
+    day, val = cur["day"].to_numpy(), cur["disagreement"].to_numpy(float)
+    rows = [{"day": d, "z": m.z(float(val[w].mean())) if w.any() else np.nan}
+            for d, w in _windows(day, list(range(first, last + 1)))]  # fmt: skip
+    alarms = [r["day"] for r in rows if r["z"] > k]
+    return {"reference": "crossfit_2 views (fitted on days 1-90), days "
+                         f"{ref_days[0]}-{ref_days[1]}", "daily_z": rows, "alarm_days": alarms,
+            **score_alarms(alarms, 0, first, last, injected=False)}  # fmt: skip
+
+
 # ---- the run -------------------------------------------------------------------------------
 
 
@@ -311,6 +343,8 @@ def run(cfg: dict, final: bool, log, out_dir: Path, run_dir: Path | None, head: 
                    "competition", "git_commit": head,
            "window": {"first_day": first, "last_day": last, "start_day": start},
            "parity": parity_rows, "results": results, "h4": h4(results),
+           "descriptive_mvaf_disagreement_none": mvaf_disagreement(
+               first, last, ref_days, float(cfg["disagreement_k"]), final),
            "summary": summarise(results, delays)}  # fmt: skip
     out_dir.mkdir(parents=True, exist_ok=True)
     name = "e13_final" if final else "e13_dev"
@@ -365,6 +399,11 @@ def _markdown(out: dict) -> list[str]:
         f"- {s}: PSI {v['feature_psi_median_delay']}, ADWIN {v['adwin_median_delay']}"
         for s, v in h["per_drift"].items()
     ]
+    m = out["descriptive_mvaf_disagreement_none"]
+    md += ["", "## Five-view MVAF disagreement, no injection (descriptive)", "",
+           f"Reference: {m['reference']}. Alarm days: {m['alarm_days'] or 'none'}; false alarms "
+           f"per observed day {m['false_alarms_per_day']:.3f}. The reference and monitored views "
+           "are different model sets (D265)."]  # fmt: skip
     return md
 
 
