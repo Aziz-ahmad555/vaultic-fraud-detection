@@ -1,0 +1,23 @@
+# E13 (D260 section 2, D263): drift detectors x label delays x injected drifts on IEEE-CIS
+# (anonymized e-commerce transactions released by Vesta for the IEEE-CIS competition). Run ONLY
+# with  python -m vaultic.sprint5.final --exp EXP-113-final
+id: EXP-113-final
+status: frozen-final
+venv: .venv
+question: "E13: do label-free detectors flag injected drift earlier than label-based ones under label delay? (H4)"
+champion: EXP-009                 # B5, refitted per seed on days 1-120; parity with the stored run first
+deploy_day: 121
+reference_days: [91, 120]
+threshold_days: [147, 150]        # F1 threshold per seed model (calibrate_fused slice, D53)
+final_window: {first_day: 128, last_day: 182, start_day: 155}
+dev_window: {first_day: 128, last_day: 150, start_day: 139}   # design run, days <= 150 only
+psi_alert: 0.2
+disagreement_k: 3.0
+trailing_window_days: 7
+label_delay_days: [0, 7, 30, 60]
+drifts:
+  amount_shift: {product: W, factor: 3.0}
+  new_email_domain: {column: P_emaildomain, share: 1.0}
+  velocity_mimicry: {columns: b5 velocity windows (uid_n_*, uid_amt_sum_*)}
+h4: {pair: [feature_psi, adwin], label_delay_days: 30, rule: "median delay shorter on >= 2 of 3 drifts and false alarms per day on no-injection not higher"}
+seeds: [0, 1, 2, 3, 4]

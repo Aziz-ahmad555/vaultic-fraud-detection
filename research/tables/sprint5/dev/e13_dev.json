@@ -1,0 +1,4386 @@
+{
+ "experiment": "EXP-113-final",
+ "mode": "dev (days <= 150 only)",
+ "data": "anonymized e-commerce transactions released by Vesta for the IEEE-CIS competition",
+ "git_commit": "dev",
+ "window": {
+  "first_day": 128,
+  "last_day": 150,
+  "start_day": 139
+ },
+ "parity": [
+  {
+   "seed": 0,
+   "rows": 60602,
+   "missing": 0,
+   "max_abs_diff": 0.0,
+   "passed": true
+  },
+  {
+   "seed": 1,
+   "rows": 60602,
+   "missing": 0,
+   "max_abs_diff": 0.0,
+   "passed": true
+  },
+  {
+   "seed": 2,
+   "rows": 60602,
+   "missing": 0,
+   "max_abs_diff": 0.0,
+   "passed": true
+  },
+  {
+   "seed": 3,
+   "rows": 60602,
+   "missing": 0,
+   "max_abs_diff": 0.0,
+   "passed": true
+  },
+  {
+   "seed": 4,
+   "rows": 60602,
+   "missing": 0,
+   "max_abs_diff": 0.0,
+   "passed": true
+  }
+ ],
+ "results": {
+  "none": [
+   {
+    "seed": 0,
+    "changed_rows": 0,
+    "threshold": 0.3393575057162651,
+    "feature_psi": {
+     "false_alarms": 23,
+     "observed_days": 23,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "false_alarms": 23,
+     "observed_days": 23,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "false_alarms": 4,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.17391304347826086,
+     "alarm_days": [
+      131,
+      134,
+      141,
+      144
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      144
+     ]
+    },
+    "page_hinkley_L0": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L7": {
+     "false_alarms": 3,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.13043478260869565,
+     "alarm_days": [
+      138,
+      141,
+      148
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148
+     ]
+    },
+    "page_hinkley_L7": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L30": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 1,
+    "changed_rows": 0,
+    "threshold": 0.41606083392497956,
+    "feature_psi": {
+     "false_alarms": 23,
+     "observed_days": 23,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "false_alarms": 23,
+     "observed_days": 23,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "false_alarms": 3,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.13043478260869565,
+     "alarm_days": [
+      131,
+      142,
+      143
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142,
+      143
+     ]
+    },
+    "page_hinkley_L0": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L7": {
+     "false_alarms": 3,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.13043478260869565,
+     "alarm_days": [
+      138,
+      149,
+      150
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149,
+      150
+     ]
+    },
+    "page_hinkley_L7": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L30": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 2,
+    "changed_rows": 0,
+    "threshold": 0.3244878560604162,
+    "feature_psi": {
+     "false_alarms": 23,
+     "observed_days": 23,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "false_alarms": 23,
+     "observed_days": 23,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "false_alarms": 3,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.13043478260869565,
+     "alarm_days": [
+      131,
+      141,
+      143
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      143
+     ]
+    },
+    "page_hinkley_L0": {
+     "false_alarms": 1,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.043478260869565216,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "false_alarms": 3,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.13043478260869565,
+     "alarm_days": [
+      138,
+      148,
+      150
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148,
+      150
+     ]
+    },
+    "page_hinkley_L7": {
+     "false_alarms": 1,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.043478260869565216,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 3,
+    "changed_rows": 0,
+    "threshold": 0.4340523831808413,
+    "feature_psi": {
+     "false_alarms": 23,
+     "observed_days": 23,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "false_alarms": 23,
+     "observed_days": 23,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "false_alarms": 4,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.17391304347826086,
+     "alarm_days": [
+      131,
+      138,
+      141,
+      144
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      144
+     ]
+    },
+    "page_hinkley_L0": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L7": {
+     "false_alarms": 3,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.13043478260869565,
+     "alarm_days": [
+      138,
+      145,
+      148
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148
+     ]
+    },
+    "page_hinkley_L7": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L30": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 4,
+    "changed_rows": 0,
+    "threshold": 0.4370386103289849,
+    "feature_psi": {
+     "false_alarms": 23,
+     "observed_days": 23,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "false_alarms": 23,
+     "observed_days": 23,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "false_alarms": 2,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.08695652173913043,
+     "alarm_days": [
+      131,
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "page_hinkley_L0": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L7": {
+     "false_alarms": 2,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.08695652173913043,
+     "alarm_days": [
+      138,
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "page_hinkley_L7": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L30": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "false_alarms": 0,
+     "observed_days": 23,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   }
+  ],
+  "amount_shift": [
+   {
+    "seed": 0,
+    "changed_rows": 559,
+    "threshold": 0.3393575057162651,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 2,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.18181818181818182,
+     "alarm_days": [
+      131,
+      134,
+      141,
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      142
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      141,
+      148,
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148,
+      149
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 1,
+    "changed_rows": 559,
+    "threshold": 0.41606083392497956,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      131,
+      142,
+      143
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142,
+      143
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      149,
+      150
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149,
+      150
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 2,
+    "changed_rows": 559,
+    "threshold": 0.3244878560604162,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      131,
+      141,
+      143
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      143
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 9.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      148,
+      150
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148,
+      150
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 3,
+    "changed_rows": 559,
+    "threshold": 0.4340523831808413,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 2,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.18181818181818182,
+     "alarm_days": [
+      131,
+      138,
+      141,
+      143
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      143
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 6.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      145,
+      148,
+      150
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148,
+      150
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 4,
+    "changed_rows": 559,
+    "threshold": 0.4370386103289849,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      131,
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   }
+  ],
+  "new_email_domain": [
+   {
+    "seed": 0,
+    "changed_rows": 1024,
+    "threshold": 0.3393575057162651,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 2,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.18181818181818182,
+     "alarm_days": [
+      131,
+      134,
+      141,
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      142
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      141,
+      148,
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148,
+      149
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 1,
+    "changed_rows": 1024,
+    "threshold": 0.41606083392497956,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      131,
+      141,
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      142
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 9.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      148,
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148,
+      149
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 2,
+    "changed_rows": 1024,
+    "threshold": 0.3244878560604162,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      131,
+      141,
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      142
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 9.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      148,
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148,
+      149
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 3,
+    "changed_rows": 1024,
+    "threshold": 0.4340523831808413,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 2,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.18181818181818182,
+     "alarm_days": [
+      131,
+      138,
+      141,
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      142
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 6.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      145,
+      148,
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148,
+      149
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 4,
+    "changed_rows": 1024,
+    "threshold": 0.4370386103289849,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      131,
+      141,
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      142
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 9.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      148,
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148,
+      149
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   }
+  ],
+  "velocity_mimicry": [
+   {
+    "seed": 0,
+    "changed_rows": 1024,
+    "threshold": 0.3393575057162651,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 2,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.18181818181818182,
+     "alarm_days": [
+      131,
+      134,
+      141,
+      144
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      144
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      141,
+      148
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 1,
+    "changed_rows": 1024,
+    "threshold": 0.41606083392497956,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      131,
+      142,
+      143
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142,
+      143
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      149,
+      150
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149,
+      150
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 2,
+    "changed_rows": 1024,
+    "threshold": 0.3244878560604162,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      131,
+      141,
+      143
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      143
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 9.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      148,
+      150
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148,
+      150
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 3,
+    "changed_rows": 1024,
+    "threshold": 0.4340523831808413,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 2.0,
+     "missed": false,
+     "false_alarms": 2,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.18181818181818182,
+     "alarm_days": [
+      131,
+      138,
+      141,
+      143
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      141,
+      143
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "adwin_L7": {
+     "delay_days": 6.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      145,
+      148,
+      150
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      148,
+      150
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   },
+   {
+    "seed": 4,
+    "changed_rows": 1024,
+    "threshold": 0.4370386103289849,
+    "feature_psi": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "feature_ks": {
+     "delay_days": 0.0,
+     "missed": false,
+     "false_alarms": 11,
+     "observed_days": 11,
+     "false_alarms_per_day": 1.0,
+     "alarm_days": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+     ]
+    },
+    "score_psi": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "disagreement": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": []
+    },
+    "adwin_L0": {
+     "delay_days": 3.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      131,
+      142
+     ],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      142
+     ]
+    },
+    "page_hinkley_L0": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 139,
+     "first_day_any_label_arrives": 121,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L7": {
+     "delay_days": 10.0,
+     "missed": false,
+     "false_alarms": 1,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.09090909090909091,
+     "alarm_days": [
+      138,
+      149
+     ],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": [
+      149
+     ]
+    },
+    "page_hinkley_L7": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 146,
+     "first_day_any_label_arrives": 128,
+     "drift_label_inside_window": true,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L30": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 169,
+     "first_day_any_label_arrives": 151,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "adwin_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    },
+    "page_hinkley_L60": {
+     "delay_days": null,
+     "missed": true,
+     "false_alarms": 0,
+     "observed_days": 11,
+     "false_alarms_per_day": 0.0,
+     "alarm_days": [],
+     "first_day_a_drift_label_arrives": 199,
+     "first_day_any_label_arrives": 181,
+     "drift_label_inside_window": false,
+     "alarms_on_or_after_drift_label": []
+    }
+   }
+  ]
+ },
+ "h4": {
+  "label_delay_days": 30,
+  "per_drift": {
+   "amount_shift": {
+    "feature_psi_median_delay": 0.0,
+    "adwin_median_delay": Infinity
+   },
+   "new_email_domain": {
+    "feature_psi_median_delay": 0.0,
+    "adwin_median_delay": Infinity
+   },
+   "velocity_mimicry": {
+    "feature_psi_median_delay": 0.0,
+    "adwin_median_delay": Infinity
+   }
+  },
+  "psi_earlier_on": 3,
+  "false_alarms_per_day_none": {
+   "feature_psi": 1.0,
+   "adwin": 0.0
+  },
+  "supported": false
+ },
+ "descriptive_mvaf_disagreement_none": {
+  "reference": "crossfit_2 views (fitted on days 1-90), days 91-120",
+  "daily_z": [
+   {
+    "day": 128,
+    "z": -0.39651454385818163
+   },
+   {
+    "day": 129,
+    "z": 0.39238726836184523
+   },
+   {
+    "day": 130,
+    "z": -0.03130745663525399
+   },
+   {
+    "day": 131,
+    "z": -0.01218788425973536
+   },
+   {
+    "day": 132,
+    "z": -0.039153424933182385
+   },
+   {
+    "day": 133,
+    "z": 0.12345888399211945
+   },
+   {
+    "day": 134,
+    "z": 0.06757313017900904
+   },
+   {
+    "day": 135,
+    "z": 0.06691268557223114
+   },
+   {
+    "day": 136,
+    "z": -0.10804775917837024
+   },
+   {
+    "day": 137,
+    "z": -0.2453565944678153
+   },
+   {
+    "day": 138,
+    "z": -0.3440929657202721
+   },
+   {
+    "day": 139,
+    "z": -0.5066384191078197
+   },
+   {
+    "day": 140,
+    "z": -0.6466315296492666
+   },
+   {
+    "day": 141,
+    "z": -0.6803926878899995
+   },
+   {
+    "day": 142,
+    "z": -0.6366733681720748
+   },
+   {
+    "day": 143,
+    "z": -0.6178257124100277
+   },
+   {
+    "day": 144,
+    "z": -0.5319113715700488
+   },
+   {
+    "day": 145,
+    "z": -0.5829951578992865
+   },
+   {
+    "day": 146,
+    "z": -0.5786432218376301
+   },
+   {
+    "day": 147,
+    "z": -0.5762303378758735
+   },
+   {
+    "day": 148,
+    "z": -0.45933693014844723
+   },
+   {
+    "day": 149,
+    "z": -0.6100034341443398
+   },
+   {
+    "day": 150,
+    "z": -0.6764462422456938
+   }
+  ],
+  "alarm_days": [],
+  "false_alarms": 0,
+  "observed_days": 23,
+  "false_alarms_per_day": 0.0
+ },
+ "summary": [
+  {
+   "scenario": "none",
+   "detector": "feature_psi",
+   "false_alarms_per_day_mean": 1.0
+  },
+  {
+   "scenario": "none",
+   "detector": "feature_ks",
+   "false_alarms_per_day_mean": 1.0
+  },
+  {
+   "scenario": "none",
+   "detector": "score_psi",
+   "false_alarms_per_day_mean": 0.0
+  },
+  {
+   "scenario": "none",
+   "detector": "disagreement",
+   "false_alarms_per_day_mean": 0.0
+  },
+  {
+   "scenario": "none",
+   "detector": "adwin_L0",
+   "false_alarms_per_day_mean": 0.1391304347826087
+  },
+  {
+   "scenario": "none",
+   "detector": "adwin_L7",
+   "false_alarms_per_day_mean": 0.12173913043478261
+  },
+  {
+   "scenario": "none",
+   "detector": "adwin_L30",
+   "false_alarms_per_day_mean": 0.0
+  },
+  {
+   "scenario": "none",
+   "detector": "adwin_L60",
+   "false_alarms_per_day_mean": 0.0
+  },
+  {
+   "scenario": "none",
+   "detector": "page_hinkley_L0",
+   "false_alarms_per_day_mean": 0.008695652173913044
+  },
+  {
+   "scenario": "none",
+   "detector": "page_hinkley_L7",
+   "false_alarms_per_day_mean": 0.008695652173913044
+  },
+  {
+   "scenario": "none",
+   "detector": "page_hinkley_L30",
+   "false_alarms_per_day_mean": 0.0
+  },
+  {
+   "scenario": "none",
+   "detector": "page_hinkley_L60",
+   "false_alarms_per_day_mean": 0.0
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "feature_psi",
+   "false_alarms_per_day_mean": 1.0,
+   "median_delay_days": 0.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "feature_ks",
+   "false_alarms_per_day_mean": 1.0,
+   "median_delay_days": 0.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "score_psi",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "disagreement",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "adwin_L0",
+   "false_alarms_per_day_mean": 0.12727272727272726,
+   "median_delay_days": 2.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "adwin_L7",
+   "false_alarms_per_day_mean": 0.09090909090909091,
+   "median_delay_days": 9.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "adwin_L30",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "adwin_L60",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "page_hinkley_L0",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": 3.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "page_hinkley_L7",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": 10.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "page_hinkley_L30",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "amount_shift",
+   "detector": "page_hinkley_L60",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "feature_psi",
+   "false_alarms_per_day_mean": 1.0,
+   "median_delay_days": 0.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "feature_ks",
+   "false_alarms_per_day_mean": 1.0,
+   "median_delay_days": 0.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "score_psi",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "disagreement",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "adwin_L0",
+   "false_alarms_per_day_mean": 0.12727272727272726,
+   "median_delay_days": 2.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "adwin_L7",
+   "false_alarms_per_day_mean": 0.09090909090909091,
+   "median_delay_days": 9.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "adwin_L30",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "adwin_L60",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "page_hinkley_L0",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": 3.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "page_hinkley_L7",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": 10.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "page_hinkley_L30",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "new_email_domain",
+   "detector": "page_hinkley_L60",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "feature_psi",
+   "false_alarms_per_day_mean": 1.0,
+   "median_delay_days": 0.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "feature_ks",
+   "false_alarms_per_day_mean": 1.0,
+   "median_delay_days": 0.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "score_psi",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "disagreement",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "adwin_L0",
+   "false_alarms_per_day_mean": 0.12727272727272726,
+   "median_delay_days": 2.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "adwin_L7",
+   "false_alarms_per_day_mean": 0.09090909090909091,
+   "median_delay_days": 9.0,
+   "missed_seeds": 0
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "adwin_L30",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "adwin_L60",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "page_hinkley_L0",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": 3.0,
+   "missed_seeds": 2
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "page_hinkley_L7",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": 10.0,
+   "missed_seeds": 2
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "page_hinkley_L30",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  },
+  {
+   "scenario": "velocity_mimicry",
+   "detector": "page_hinkley_L60",
+   "false_alarms_per_day_mean": 0.0,
+   "median_delay_days": Infinity,
+   "missed_seeds": 5
+  }
+ ]
+}
