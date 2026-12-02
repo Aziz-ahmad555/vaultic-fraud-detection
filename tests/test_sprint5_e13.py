@@ -80,8 +80,21 @@ def test_label_timing_marks_drift_caused_alarms():
 
 def test_final_mode_reads_the_bundle_from_the_main_checkout_runs(monkeypatch, tmp_path):
     """Review B1: the final-mode branch passes the main checkout's runs folder to the guard.
-    The guard and the bundle are replaced by stand-ins, so no test-period row is read."""
+    The guard, the bundle and the stored view table are replaced by stand-ins, so the test needs
+    no data files (CI has none) and no test-period row is read."""
     import vaultic.eval.posthoc_guard as guard
+    import vaultic.paths as paths
+
+    interim = tmp_path / "interim"
+    interim.mkdir()
+    pd.DataFrame(
+        {
+            "day": [100, 110, 120, 130, 140, 150],
+            "fold": ["crossfit_2"] * 3 + ["fixed"] * 3,
+            "disagreement": [0.10, 0.12, 0.11, 0.10, 0.11, 0.12],
+        }
+    ).to_parquet(interim / "view_table_d95.parquet")
+    monkeypatch.setattr(paths, "INTERIM_DIR", interim)
 
     seen = {}
     fake = tmp_path / "bundle.parquet"
